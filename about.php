@@ -1,8 +1,77 @@
+<?php include 'include/cn.php';
+
+// --- Handle Registration ---
+if (isset($_POST['btnSaveRegister'])) {
+    $FullName = $_POST['FullName'] ?? '';
+    $Password = password_hash($_POST['Password'], PASSWORD_DEFAULT) ?? '';
+    $Phone    = $_POST['Phone'] ?? '';
+    $Email    = $_POST['Email'] ?? '';
+    $Address = $_POST['Address'] ?? '';
+
+    // Check if fields are empty
+    if (empty($FullName) || empty($Password) || empty($Phone) || empty($Email)) {
+        echo "<script>alert('Please fill in all required fields!');</script>";
+    } else {
+        $sql = "INSERT INTO customers (FullName, PasswordHash, Phone, Email, Address) VALUES ('$FullName', '$Password', '$Phone', '$Email', '$Address')";
+        $result = $myCon->prepare($sql);
+
+        if ($result) {
+            if ($result->execute()) {
+                echo "<script>alert('Registration Successful!');</script>";
+            } else {
+                echo "<script>alert('Error: " . $result->error . "');</script>";
+            }
+            $result->close();
+        } else {
+            echo "<script>alert('SQL Error: " . $myCon->error . "');</script>";
+        }
+    }
+}
+
+// --- Handle Login (By Email) ---
+if (isset($_POST['btnLogin'])) {
+    $Email = trim($_POST['Email']);
+    $Password = $_POST['Password'];
+
+    if (empty($Email) || empty($Password)) {
+        echo "<script> alert('Please enter email and password!'); </script>";
+    } else {
+        $result = mysqli_query($myCon, "SELECT * FROM customers WHERE Email='$Email'");
+
+        if (mysqli_num_rows($result) > 0) {
+            $row = mysqli_fetch_assoc($result);
+
+            if (password_verify($Password, $row['PasswordHash'])) {
+                $_SESSION['CustomerID'] = $row['CustomerID'];
+                $_SESSION['FullName'] = $row['FullName'];
+                $_SESSION['Role'] = $row['Role'];
+
+                if ($row['Role'] == 'Customer') {
+                    echo "<script>
+                                alert('Login Successful! Welcome " . $row['FullName'] . "');
+                                window.location='user/index.php';
+                            </script>"
+                        ;
+                } else {
+                    echo "<script>
+                                alert('Incorrect Password!');
+                                window.location='index.php';
+                            </script>";
+                }                
+            }
+        } else {
+            $error = "<script>alert('Email not found! Please register first.');</script>";
+        }
+    }
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <?php include 'include/head.php';?>
+    <?php include 'include/head.php'; ?>
 
     <style>
         *,
@@ -540,7 +609,7 @@
 <body>
 
     <?php include 'include/topbar.php' ?>
-    
+
     <!-- Navbar & Hero Start -->
     <div class="container-fluid position-relative p-0">
         <!-- Header Start -->
@@ -1083,14 +1152,118 @@
         </div>
         <!-- Subscribe End -->
 
-        <?php include 'include/footer.php';?>
+        <?php include 'include/footer.php'; ?>
 
-        <?php include 'include/copyright.php';?>
+        <?php include 'include/copyright.php'; ?>
 
     </div>
     <!-- Navbar & Hero End -->
 
-    
+    <!-- REGISTER MODAL -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-fullscreen-md-down modal-md modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-primary">
+                    <h4 class="modal-title fw-bold text-white">
+                        <i class="fas fa-clipboard-list me-2"></i>Register Form
+                    </h4>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form action="" method="POST">
+                    <div class="modal-body bg-light">
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-12">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-header bg-white">
+                                        <h5 class="mb-0"><i class="fas fa-user-circle me-2 text-primary"></i>Customer Information</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <!-- MATCH WITH DATABASE COLUMNS -->
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Full Name</label>
+                                                <input type="text" name="FullName" class="form-control" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Password</label>
+                                                <input type="password" name="Password" class="form-control" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Phone Number</label>
+                                                <input type="text" name="Phone" class="form-control" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Email</label>
+                                                <input type="email" name="Email" class="form-control" required>
+                                            </div>
+                                            <div class="col-12 mb-3">
+                                                <label class="form-label">Address</label>
+                                                <textarea name="Address" class="form-control" rows="3"></textarea>
+                                            </div>
+                                            <div class="col-12 mb-3">
+                                                <button type="submit" name="btnSaveRegister" class="btn btn-primary w-100 mt-2">
+                                                    Register
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-fullscreen-md-down modal-md modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-primary">
+                    <h4 class="modal-title fw-bold text-white">
+                        <i class="fas fa-clipboard-list me-2"></i>Login Form
+                    </h4>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form action="" method="POST">
+                    <div class="modal-body bg-light">
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-12">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-header bg-white">
+                                        <h5 class="mb-0"><i class="fas fa-user-circle me-2 text-primary"></i>Customer Login</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <!-- Changed to Email -->
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Email</label>
+                                                <input type="Email" name="Email" class="form-control" required>
+                                            </div>
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Password</label>
+                                                <input type="Password" name="Password" class="form-control" required>
+                                            </div>
+                                            <div class="col-12 mb-3">
+                                                <button type="submit" name="btnLogin" class="btn btn-primary w-100 mt-2">
+                                                    Login
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
 
     <!-- Back to Top -->
     <a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>

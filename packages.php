@@ -28,6 +28,16 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&family=Bayon&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+    .dest-body .dest-title {
+        font-family: 'Battambang', system-ui;
+        font-size: 18px;
+        font-weight: 600;
+    }
+</style>
+
 <head>
     <?php include 'include/head.php'; ?>
 
@@ -40,7 +50,7 @@
     <!-- Header Start -->
     <div class="container-fluid bg-breadcrumb-packages">
         <div class="container text-center py-5" style="max-width: 900px;">
-            <h1 class="text-white display-3 mb-3">Travel Packages</h1>
+            <h1 class="text-white display-3 mb-3">Packages</h1>
             <p class="text-white mb-3 fs-5">Lorem Ipsum is simply dummy text of the printing and typesetting
                 industry. Lorem Ipsum has been the industry's standard dummy text ever since the
                 1500s,
@@ -55,13 +65,11 @@
             <!-- Title -->
             <div class="mx-auto text-center mb-3" style="max-width: 900px;">
                 <h5 class="section-title px-3">Our Menus</h5>
-                <h1 class="mb-0">IN ANG KOR SIEM REAP</h1>
+                <h1 class="mb-0">IN ANGKOR SIEM REAP</h1>
             </div>
 
             <div class="tab-class text-center">
-
-                <!-- Tabs -->
-                <ul class="nav nav-pills custom-tabs justify-content-center mb-3">
+                <ul class="nav nav-pills custom-tabs">
 
                     <li class="nav-item">
                         <a class="nav-link active" data-bs-toggle="pill" href="#tab-1">
@@ -70,354 +78,704 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="pill" href="#tab-4">
+                        <a class="nav-link" data-bs-toggle="pill" href="#tab-2">
                             <span>Foods</span>
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="pill" href="#tab-5">
-                            <span>Dessert</span>
+                        <a class="nav-link" data-bs-toggle="pill" href="#tab-3">
+                            <span>Desert</span>
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="pill" href="#tab-6">
+                        <a class="nav-link" data-bs-toggle="pill" href="#tab-4">
                             <span>Drinks</span>
                         </a>
                     </li>
 
                 </ul>
 
-                <!-- =====================================================
-                        TAB CONTENT
-                    ===================================================== -->
-
+                <!-- Tabs Content -->
                 <div class="tab-content">
 
-                    <!-- ================= TAB 1 : ALL ================= -->
-                    <div id="tab-1" class="tab-pane fade show active">
+                    <!-- ================= TAB 1 ALL Items ================= -->
+                    <div id="tab-1" class="tab-pane fade show active p-2">
+                        <div class="destination-grid">
 
-                        <div class="packages-shell">
-                            <div class="packages-items">
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/LokLak.webp');background-size: cover; background-position: center; min-height: 300px;">
 
-                                <!-- Item -->
-                                <div class="pkg-item theme-blue">
-
-                                    <div class="pkg-accent"></div>
-
-                                    <div class="pkg-thumb overflow-hidden rounded">
-                                        <img src="Images/pumpkin-menu/1.jpg" alt="" class="w-100 h-100 object-fit-cover">
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
                                     </div>
-
-                                    <div class="pkg-info">
-                                        <div class="pkg-name">Fresh Spring Rolls</div>
-
-                                        <div class="pkg-meta">
-                                            Golden Pumpkin Restaurant · Siem Reap
-                                        </div>
-
-                                        <div class="pkg-tags">
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-map-marker-alt"></i>
-                                                Taphul Road
-                                            </span>
-
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-clock"></i>
-                                                Lunch & Dinner
-                                            </span>
-
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-user"></i>
-                                                Groups
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div class="pkg-right">
-
-                                        <div class="pkg-stars">★★★★★</div>
-
-                                        <div>
-                                            <div class="pkg-price">$1.75</div>
-                                            <div class="pkg-price-lbl">per package</div>
-                                        </div>
-
-                                        <button class="pkg-book-btn" onclick="return confirm('Please register and login to continue!')">
-                                            Book Now
-                                        </button>
-
-                                    </div>
-
                                 </div>
-
-                                <!-- Item -->
-                                <div class="pkg-item theme-green">
-
-                                    <div class="pkg-accent"></div>
-
-                                    <div class="pkg-thumb overflow-hidden rounded">
-                                        <img src="Images/pumpkin-menu/5.jpg" alt="" class="w-100 h-100 object-fit-cover">
-                                    </div>
-
-                                    <div class="pkg-info">
-                                        <div class="pkg-name">
-                                            Muesli with yoghurt & fruit salad
-                                        </div>
-
-                                        <div class="pkg-meta">
-                                            Golden Pumpkin Restaurant · Siem Reap
-                                        </div>
-
-                                        <div class="pkg-tags">
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-map-marker-alt"></i>
-                                                Taphul Road
-                                            </span>
-
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-clock"></i>
-                                                Lunch & Dinner
-                                            </span>
-
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-user"></i>
-                                                Groups
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div class="pkg-right">
-
-                                        <div class="pkg-stars">★★★★</div>
-
-                                        <div>
-                                            <div class="pkg-price">$3.75</div>
-                                            <div class="pkg-price-lbl">per package</div>
-                                        </div>
-
-                                        <button class="pkg-book-btn" onclick="return confirm('Please register and login to continue!')">
-                                            Book Now
-                                        </button>
-
-                                    </div>
-
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ឡុកឡាក់សាច់គោ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
                                 </div>
-
                             </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/rice-noodles.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">គុយទាវ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/PrahokKtiss.webp');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ប្រហុកខ្ទិះ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/BawBaw.webp');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">បបរគ្រឿង</h4>
+                                    <p class="dest-meta">Hollywood, beaches & sunny vibes</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/Amok.webp');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">អាមុកខ្មែរ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/Tik-Kroeung.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ទឹកគ្រឿង</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a href="#" class="dest-link">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/Mju-Kroeung.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">សម្លម្ជូរគ្រឿងសាច់គោ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/Bay-Cha-sach-ko.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">បាយឆាសាច់គោ</h4>
+                                    <p class="dest-meta">Hollywood, beaches & sunny vibes</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
                         </div>
-
-
                     </div>
 
-                    <!-- ================= TAB 4 : FOODS ================= -->
-                    <div id="tab-4" class="tab-pane fade">
+                    <!-- ================= TAB 2 Foods ================= -->
+                    <div id="tab-2" class="tab-pane fade p-2">
+                        <div class="destination-grid">
 
-                        <div class="packages-shell">
-                            <div class="packages-items">
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/LokLak.webp');background-size: cover; background-position: center; min-height: 300px;">
 
-                                <!-- Food -->
-                                <div class="pkg-item theme-amber">
-
-                                    <div class="pkg-accent"></div>
-
-                                    <div class="pkg-thumb overflow-hidden rounded">
-                                        <img src="Images/pumpkin-menu/14.jpg" alt="" class="w-100 h-100 object-fit-cover">
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
                                     </div>
-
-                                    <div class="pkg-info">
-                                        <div class="pkg-name">
-                                            Baguette Tomato Pizza
-                                        </div>
-
-                                        <div class="pkg-meta">
-                                            Golden Pumpkin Restaurant · Siem Reap
-                                        </div>
-
-                                        <div class="pkg-tags">
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-map-marker-alt"></i>
-                                                Taphul Road
-                                            </span>
-
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-clock"></i>
-                                                Lunch & Dinner
-                                            </span>
-
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-user"></i>
-                                                Groups
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div class="pkg-right">
-
-                                        <div class="pkg-stars">★★★★</div>
-
-                                        <div>
-                                            <div class="pkg-price">$3.50</div>
-                                            <div class="pkg-price-lbl">per package</div>
-                                        </div>
-
-                                        <button class="pkg-book-btn" onclick="return confirm('Please register and login to continue!')">
-                                            Book Now
-                                        </button>
-
-                                    </div>
-
                                 </div>
-
-                                <!-- Food -->
-                                <div class="pkg-item theme-amber">
-
-                                    <div class="pkg-accent"></div>
-
-                                    <div class="pkg-thumb overflow-hidden rounded">
-                                        <img src="Images/pumpkin-menu/3.webp" alt="" class="w-100 h-100 object-fit-cover">
-                                    </div>
-
-                                    <div class="pkg-info">
-                                        <div class="pkg-name">
-                                            Beef Tenderloin
-                                        </div>
-
-                                        <div class="pkg-meta">
-                                            Jomno Modern Khmer Cuisine · Siem Reap
-                                        </div>
-
-                                        <div class="pkg-tags">
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-map-marker-alt"></i>
-                                                Wat Damnak
-                                            </span>
-
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-clock"></i>
-                                                Lunch & Dinner
-                                            </span>
-
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-user"></i>
-                                                Groups
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div class="pkg-right">
-
-                                        <div class="pkg-stars">★★★★</div>
-
-                                        <div>
-                                            <div class="pkg-price">$19.00</div>
-                                            <div class="pkg-price-lbl">per package</div>
-                                        </div>
-
-                                        <button class="pkg-book-btn" onclick="return confirm('Please register and login to continue!')">
-                                            Book Now
-                                        </button>
-
-                                    </div>
-
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ឡុកឡាក់សាច់គោ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
                                 </div>
-
                             </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/rice-noodles.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">គុយទាវ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/PrahokKtiss.webp');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ប្រហុកខ្ទិះ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/BawBaw.webp');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">បបរគ្រឿង</h4>
+                                    <p class="dest-meta">Hollywood, beaches & sunny vibes</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/Amok.webp');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">អាមុកខ្មែរ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/Tik-Kroeung.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ទឹកគ្រឿង</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a href="#" class="dest-link">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/Mju-Kroeung.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">សម្លម្ជូរគ្រឿងសាច់គោ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/foodsMenu/Bay-Cha-sach-ko.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 2.50
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">បាយឆាសាច់គោ</h4>
+                                    <p class="dest-meta">Hollywood, beaches & sunny vibes</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
                         </div>
-
-
                     </div>
 
+                    <!-- ================= TAB 3 Desserts ================= -->
+                    <div id="tab-3" class="tab-pane fade p-2">
+                        <div class="destination-grid">
+
+                            <!-- Desserts Item -->
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/dessertsMenu/Banh_Ja-neuk.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">បាញ់ចានឿក</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/dessertsMenu/NomLort.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">លឺត</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/dessertsMenu/Num_Ansom_Chek.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">នំអន្សមចេក</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/dessertsMenu/Tub_Tim_Grob.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">គ្រាប់ទទឹម</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/dessertsMenu/Sankhya_Lapov.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">សង់ខ្យាល្ពៅ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/dessertsMenu/Khmer-Banana-Dessert.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ចេកខ្ទិះ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/dessertsMenu/Bay-Domnerb-Song-Chja.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">បាយដំណើបសង់ខ្យា</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/dessertsMenu/BorBor-Thnort.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">បបរត្នោត</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ================= TAB 3 Drinks ================= -->
+                    <div id="tab-4" class="tab-pane fade p-2">
+                        <div class="destination-grid">
+
+                            <!-- Drink Item -->
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/DrinkMenu/Cambodia-Water.png');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.25
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ទឹកសុទ្ធកម្ពុជា</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/DrinkMenu/ទឹកអំពៅ.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.75
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ទឹកអំពៅ</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/DrinkMenu/vigor-cambodia.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">Vigor Drink</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/DrinkMenu/champion-drink.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">Champion Drink</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/DrinkMenu/red-sting.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">Red Sting</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/DrinkMenu/yellow-sting.jpg');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">Yellow Sting</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/DrinkMenu/blue-sting.webp');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">Blue Sting</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="dest-item">
+                                <div class="dest-img position-relative overflow-hidden rounded"
+                                    style="background-image: url('images/DrinkMenu/provida-water.png');background-size: cover; background-position: center; min-height: 300px;">
+
+                                    <a class="dest-zoom" onclick="return confirm('Please register and login to continue!')">
+                                        <i class=" fas fa-shopping-cart"></i>
+                                    </a>
+                                    <div class="dest-price">
+                                        $ 0.99
+                                    </div>
+                                </div>
+                                <div class="dest-body">
+                                    <h4 class="dest-title">ទឹកសុទ្ធប្រូវីដា</h4>
+                                    <p class="dest-meta">Entertainment capital of the world</p>
+                                    <a class="dest-link" onclick="return confirm('Please register and login to continue!')">
+                                        Add To Cart <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
                 </div>
-
             </div>
 
         </div>
 
     </div>
     <!-- Destination End -->
-
-    <!-- Tour Booking Start -->
-    <div class="booking-section mb-4">
-        <div class="container">
-            <div class="row align-items-center g-5">
-
-                <!-- LEFT CONTENT -->
-                <div class="col-lg-6 text-white">
-                    <h5 class="booking-subtitle py-2" style="color: #0C447C;">Reserve Table</h5>
-                    <h1 class="booking-title">Enjoy Dining in Siem Reap 🍽️</h1>
-                    <p class="booking-desc" style="color: #9CA3AF;">
-                        Book your table in seconds. Experience the best Khmer and international cuisine with a cozy
-                        atmosphere.
-                    </p>
-
-                    <div class="booking-features">
-                        <div>✔ Instant Confirmation</div>
-                        <div>✔ Best Price Guarantee</div>
-                        <div>✔ Free Cancellation</div>
-                    </div>
-                </div>
-
-                <!-- RIGHT FORM -->
-                <div class="col-lg-6">
-                    <div class="booking-card">
-
-                        <h3 class="mb-4 text-center" style="color:#0C447C;">Book Your Table</h3>
-
-                        <form action="packages.php" method="POST">
-                            <div class="row g-3">
-
-                                <div class="col-6">
-                                    <input type="text" name="customer_name" id="customer_name" class="form-control custom-input" placeholder="Your Name">
-                                </div>
-
-                                <div class="col-6">
-                                    <input type="text" name="customer_phone" id="customer_phone" class="form-control custom-input" placeholder="Phone">
-                                </div>
-
-                                <div class="col-6">
-                                    <input type="date" name="date" id="date" class="form-control custom-input">
-                                </div>
-
-                                <div class="col-6">
-                                    <input type="time" name="time" id="time" class="form-control custom-input">
-                                </div>
-
-                                <div class="col-6">
-                                    <select name="persons" id="persons" class="form-select custom-input" placeholder="Number of People">
-                                        <option value="1 នាក់">1 Person</option>
-                                        <option value="2 នាក់">2 Person</option>
-                                        <option value="3 នាក់ឡើង">3+ Person</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-6">
-                                    <select name="tableType" id="tableType" class="form-select custom-input" placeholder="Indoor / Outdoor">
-                                        <option value="Indoor">Indoor</option>
-                                        <option value="Outdoor">Outdoor</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-12">
-                                    <textarea class="form-control custom-input" rows="3" name="message" id="message"
-                                        placeholder="Special Request"></textarea>
-                                </div>
-
-                                <div class="col-12">
-                                    <a href="packages.php" class="btn booking-btn w-100" onclick="return confirm('Please register and login to continue!')"> Reserve Now </a>
-                                </div>
-
-                            </div>
-                        </form>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-    <!-- Tour Booking End -->
 
     <!-- Subscribe Start -->
     <div class="container-fluid subscribe py-5">

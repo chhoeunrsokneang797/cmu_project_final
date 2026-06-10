@@ -7,40 +7,6 @@
 </div>
 <!-- Spinner End -->
 
-<!-- Topbar Start -->
-<div class="container-fluid bg-primary px-5 d-none d-lg-block ">
-    <div class="row gx-0">
-        <div class="col-lg-8 text-center text-lg-start mb-2 mb-lg-0">
-            <!-- <div class="d-inline-flex align-items-center" style="height: 45px;">
-                <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i
-                        class="fab fa-telegram fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i
-                        class="fab fa-facebook-f fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i
-                        class="fab fa-instagram fw-normal"></i></a>
-            </div> -->
-        </div>
-        <div class="col-lg-4 text-center text-lg-end">
-            <div class="d-inline-flex align-items-center" style="height: 45px;">`
-                <div class="text-light"  data-bs-toggle="modal" data-bs-target="#cartModal">
-                    <a type="button"><small class="me-3 text-light"><i class="fas fa-shopping-cart me-2"></i>Cart</small></a>
-                </div>
-
-                <div class="dropdown">
-                    <a href="#" class="dropdown-toggle text-light" data-bs-toggle="dropdown"><small><i class="fa fa-user me-2"></i> My Profile</small></a>
-                    <div class="dropdown-menu rounded">
-                        <!-- <a href="dashboard.php" class="dropdown-item"><i class="fas fa-user-alt me-2"></i> Dashboard</a> -->
-                        <a href="#" class="dropdown-item"><i class="fas fa-user-alt me-2"></i> <?php echo $_SESSION['FullName']; ?> </a>
-                        <a href="logout.php" class="dropdown-item"><i class="fas fa-power-off me-2"></i> Log Out </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Topbar End -->
-<!-- Navbar & Hero Start -->
-
 <?php
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
@@ -63,7 +29,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 <a href="about.php" class="nav-item nav-link <?= ($current_page == 'about.php') ? 'active' : ''; ?>">About</a>
                 <a href="services.php" class="nav-item nav-link <?= ($current_page == 'services.php') ? 'active' : ''; ?>">Services</a>
                 <a href="packages.php" class="nav-item nav-link <?= ($current_page == 'packages.php') ? 'active' : ''; ?>">Packages</a>
-                <div class="nav-item dropdown">
+                <!-- <div class="nav-item dropdown">
                     <a href="#" class="nav-link dropdown-toggle <?= in_array($current_page, ['pumpkin.php', 'Jomno.php', 'malis.php', 'sokkhak.php']) ? 'active' : ''; ?>" data-bs-toggle="dropdown">Pages</a>
                     <div class="dropdown-menu m-0">
                         <a href="pumpkin.php" class="dropdown-item <?= ($current_page == 'pumpkin.php') ? 'active' : ''; ?>">Golden Pumpkin</a>
@@ -71,10 +37,17 @@ $current_page = basename($_SERVER['PHP_SELF']);
                         <a href="malis.php" class="dropdown-item <?= ($current_page == 'malis.php') ? 'active' : ''; ?>">Malis Siem Reap</a>
                         <a href="sokkhak.php" class="dropdown-item <?= ($current_page == 'sokkhak.php') ? 'active' : ''; ?>">Sokkhak River Lounge</a>
                     </div>
-                </div>
+                </div> -->
                 <a href="contact.php" class="nav-item nav-link <?= ($current_page == 'contact.php') ? 'active' : ''; ?>">Contact Us</a>
-            </div>
-            <a href="booking.php" class="btn btn-primary rounded-pill py-2 px-4 ms-lg-4">Book Now</a>
+                
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><small><i class="fa fa-user me-2"></i> Account</small></a>
+                    <div class="dropdown-menu rounded" style="cursor: pointer;">
+                        <a href="#" class="dropdown-item"><i class="fas fa-user-alt me-2"></i> <?php echo $_SESSION['FullName']; ?> </a>
+                        <a href="logout.php" class="dropdown-item"><i class="fas fa-power-off me-2"></i> Log Out </a>
+                    </div>                                                            
+                </div>  
+            </div>            
         </div>
     </nav>
 </div>

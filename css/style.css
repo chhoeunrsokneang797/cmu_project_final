@@ -265,7 +265,7 @@
 }
 
 .dropdown .dropdown-menu a:hover {
-    background: var(--bs-primary);
+    background: var(--bs-secondary);
     color: var(--bs-white);
 }
 

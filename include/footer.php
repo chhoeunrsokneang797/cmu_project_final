@@ -8,8 +8,7 @@
                 <div class="footer-item d-flex flex-column">
                     <div class="footer-brand mb-3">
                         <h3 class="text-white fw-bold mb-1"><img src="img/logo-ang.png" alt="Logo"
-                                style=" height: 50px; object-fit: contain; margin-right: 8px;"> ANG KOR SIEM
-                            REAP</h3>
+                                style=" height: 50px; object-fit: contain; margin-right: 8px;"> ANGKOR SIEM REAP</h3>
                         <p class="footer-tagline">Fine Dining & Culinary Arts</p>
                     </div>
                     <p class="text-secondary mb-4" style="font-size: 14px; line-height: 1.8;">

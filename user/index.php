@@ -1,4 +1,11 @@
-<?php include 'include/cn.php'; ?>
+<?php include 'include/cn.php';
+
+if (!isset($_SESSION['Role']) || $_SESSION['Role'] != 'Customer') {
+    header("Location: ../index.php");
+    exit;
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -129,7 +136,7 @@
                     <!-- RIGHT: overlapping white card -->
                     <div class="about-card">
 
-                        <h2>Welcome to <em>ANG KOR<br>SIEM REAP</em></h2>
+                        <h2>Welcome to <em>ANGKOR<br>SIEM REAP</em></h2>
                         <div class="about-divider"></div>
 
                         <p>Seamless reservations, authentic Khmer cuisine, unforgettable dining moments. We connect you
@@ -198,7 +205,7 @@
         <!-- About End -->
 
         <!-- Services Start -->
-        <div class="container-fluid bg-light service py-0">
+        <div class="container-fluid service py-0">
             <div class="container py-5">
                 <div class="mx-auto text-center mb-5" style="max-width: 900px;">
                     <h5 class="section-title px-3">Searvices</h5>
@@ -268,46 +275,44 @@
         <div class="container-fluid destination py-3">
             <div class="container py-3">
                 <div class="mx-auto text-center mb-3" style="max-width: 900px;">
-                    <h5 class="section-title px-3">Ang Kor</h5>
+                    <h5 class="section-title px-3">AngKor</h5>
                     <h1 class="mb-0">SIEM REAB</h1>
                 </div>
                 <div class="tab-class text-center">
 
                     <ul class="nav nav-pills custom-tabs">
 
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a class="nav-link active" data-bs-toggle="pill" href="#tab-1">
                                 <span>All</span>
                             </a>
-                        </li>
+                        </li> -->
 
                         <li class="nav-item">
-                            <a class="nav-link" data-bs-toggle="pill" href="#tab-4">
+                            <a class="nav-link active" data-bs-toggle="pill" href="#tab-2">
                                 <span>Foods</span>
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" data-bs-toggle="pill" href="#tab-5">
-                                <span>Desert</span>
+                            <a class="nav-link" data-bs-toggle="pill" href="#tab-3">
+                                <span>Dessert</span>
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" data-bs-toggle="pill" href="#tab-6">
+                            <a class="nav-link" data-bs-toggle="pill" href="#tab-4">
                                 <span>Drinks</span>
                             </a>
                         </li>
 
                     </ul>
                     <div class="tab-content">
-                        <!-- All Items -->
-                        <div id="tab-1" class="tab-pane fade show p-0 active">
-                            <!-- <div class="row g-4 "> -->
+                        <!-- <div id="tab-1" class="tab-pane fade show p-0 active">
                             <div class="container-fluid packages py-0">
                                 <div class="container py-3">
                                     <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">Ank Kor</h5>
+                                        <h5 class="section-title px-3">AngKor</h5>
                                         <h1 class="mb-0">SIEM REAB MENUS</h1>
                                     </div>
                                     <div class="packages-carousel owl-carousel">
@@ -320,18 +325,14 @@
                                                         <h5 class="btn btn-primary text-white rounded-pill border py-2 px-4">
                                                             Prahok</h5>
                                                         <div class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold ms-auto">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart('Prahok', 4.00)"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart()" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
-                                                        <!-- <a data-lightbox="destination-1">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a> -->
                                                     </div>
                                                 </div>
                                             </div>
@@ -348,14 +349,13 @@
                                                             Lok Lak</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold ms-auto">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart('Lok Lak', 4.00)"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart()" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -373,14 +373,13 @@
                                                             Amok Fish</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart('Amok Fish', 4.00)"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart()" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -398,14 +397,13 @@
                                                             Prahok Ktiss</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart()" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -414,22 +412,22 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Foods Items -->
-                        <div id="tab-4" class="tab-pane fade show p-0">
+                        <div id="tab-2" class="tab-pane fade show p-0 active">
                             <!-- <div class="row g-4 "> -->
                             <div class="container-fluid packages py-2">
                                 <div class="container py-3">
                                     <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">Ank Kor</h5>
+                                        <h5 class="section-title px-3">AngKor</h5>
                                         <h1 class="mb-0">SIEM REAB MENUS</h1>
                                     </div>
                                     <div class="packages-carousel owl-carousel">
                                         <div class="row g-3">
                                             <div class="col-lg-12">
                                                 <div class="destination-img">
-                                                    <img class="img-fluid rounded" src="Images/foodsMenu/Pork-rice.jpg"
+                                                    <img class="img-fluid rounded" src="images/foodsMenu/Pork-rice.jpg"
                                                         alt="">
                                                     <div class="destination-overlay p-2">
                                                         <h5
@@ -437,14 +435,13 @@
                                                             Pork Rice</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Pork Rice', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -455,21 +452,20 @@
                                             <div class="col-lg-12">
                                                 <div class="destination-img">
                                                     <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/Red-curry.jpg" alt="">
+                                                        src="images/foodsMenu/Red-curry.jpg" alt="">
                                                     <div class="destination-overlay p-2">
                                                         <h5
                                                             class="btn btn-primary text-white rounded-pill border py-2 px-4">
                                                             Khmer red Curry</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Red Curry', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -487,14 +483,13 @@
                                                             Sour Soup</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Sour Soup', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -512,14 +507,13 @@
                                                             Rice Noodles</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Rice Noodles', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -531,12 +525,12 @@
                         </div>
 
                         <!-- Dessert Items -->
-                        <div id="tab-5" class="tab-pane fade show p-0">
+                        <div id="tab-3" class="tab-pane fade show p-0">
                             <!-- <div class="row g-4 "> -->
                             <div class="container-fluid packages py-2">
                                 <div class="container py-3">
                                     <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">Ank Kor</h5>
+                                        <h5 class="section-title px-3">AngKor</h5>
                                         <h1 class="mb-0">SIEM REAB MENUS</h1>
                                     </div>
                                     <div class="packages-carousel owl-carousel">
@@ -551,14 +545,13 @@
                                                             Sankhya Lapov</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Sankhya Lapov', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -576,14 +569,13 @@
                                                             Nom Lort</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Nom Lort', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -601,14 +593,13 @@
                                                             Tub Tim Grob</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Tub Tim Grob', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -619,21 +610,20 @@
                                             <div class="col-lg-12">
                                                 <div class="destination-img">
                                                     <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Banh_Ja'neuk.jpg" alt="">
+                                                        src="Images/DessertsMenu/Banh_Janeuk.jpg" alt="">
                                                     <div class="destination-overlay p-2">
                                                         <h5
                                                             class="btn btn-primary text-white rounded-pill border py-2 px-4">
                                                             Banh Ja'neuk</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Banh Janeuk', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -645,12 +635,12 @@
                         </div>
 
                         <!-- Drinks Items -->
-                        <div id="tab-6" class="tab-pane fade show p-0">
+                        <div id="tab-4" class="tab-pane fade show p-0">
                             <!-- <div class="row g-4 "> -->
                             <div class="container-fluid packages py-2">
                                 <div class="container py-3">
                                     <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">Ank Kor</h5>
+                                        <h5 class="section-title px-3">AngKor</h5>
                                         <h1 class="mb-0">SIEM REAB MENUS</h1>
                                     </div>
                                     <div class="packages-carousel owl-carousel">
@@ -665,14 +655,13 @@
                                                             Sankhya Lapov</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Sankhya Lapov', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -690,14 +679,13 @@
                                                             Nom Lort</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Nom Lort', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -715,14 +703,342 @@
                                                             Tub Tim Grob</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Tub Tim Grob', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="images/DessertsMenu/Banh_Ja-neuk.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Banh Ja'neuk</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Banh Janeuk', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content">
+                        <!-- All Items -->
+                        <!-- <div id="tab-1" class="tab-pane fade show p-0 active">
+                            <div class="container-fluid packages py-0">
+                                <div class="container py-3">
+                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                                        <h5 class="section-title px-3">AngKor</h5>
+                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
+                                    </div>
+                                    <div class="packages-carousel owl-carousel">
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/foodsMenu/Prahok.webp" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5 class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Prahok</h5>
+                                                        <div class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold ms-auto">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Prahok', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/foodsMenu/LokLak.webp" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Lok Lak</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold ms-auto">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Lok Lak', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/foodsMenu/Amok.webp" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Amok Fish</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Amok', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/foodsMenu/PrahokKtiss.webp" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Prahok Ktiss</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Prahok Ktiss', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <!-- Foods Items -->
+                        <div id="tab-2" class="tab-pane fade show active p-0">
+                            <!-- <div class="row g-4 "> -->
+                            <div class="container-fluid packages py-2">
+                                <div class="container py-3">
+                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                                        <h5 class="section-title px-3">AngKor</h5>
+                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
+                                    </div>
+                                    <div class="packages-carousel owl-carousel">
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded" src="Images/foodsMenu/Pork-rice.jpg"
+                                                        alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Pork Rice</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Pork Rice', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/foodsMenu/Red-curry.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Khmer red Curry</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Red Curry', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/foodsMenu/Sour-soup.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Sour Soup</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Sour Soup', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/foodsMenu/rice-noodles.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Rice Noodles</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Rice Noodles', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dessert Items -->
+                        <div id="tab-3" class="tab-pane fade show p-0">
+                            <!-- <div class="row g-4 "> -->
+                            <div class="container-fluid packages py-2">
+                                <div class="container py-3">
+                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                                        <h5 class="section-title px-3">AngKor</h5>
+                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
+                                    </div>
+                                    <div class="packages-carousel owl-carousel">
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/DessertsMenu/Sankhya_Lapov.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Sankhya Lapov</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Sankhya Lapov', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/DessertsMenu/NomLort.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Nom Lort</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Nom Lort', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/DessertsMenu/Tub_Tim_Grob.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Tub Tim Grob</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Tub Tim Grob', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -740,14 +1056,123 @@
                                                             Banh Ja'neuk</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANG KOR FOOD</h5>
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
                                                             <span class="text-warning fw-bold">$4.00</span>
                                                         </div>
                                                     </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <button onclick="addToCart()"
-                                                            class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart"></i>
+                                                        <button onclick="addToCart('Banh Janeuk', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Drinks Items -->
+                        <div id="tab-4" class="tab-pane fade show p-0">
+                            <!-- <div class="row g-4 "> -->
+                            <div class="container-fluid packages py-2">
+                                <div class="container py-3">
+                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                                        <h5 class="section-title px-3">AngKor</h5>
+                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
+                                    </div>
+                                    <div class="packages-carousel owl-carousel">
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/DessertsMenu/Sankhya_Lapov.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Sankhya Lapov</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Sankhya Lapov', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/DessertsMenu/NomLort.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Nom Lort</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Nom Lort', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="Images/DessertsMenu/Tub_Tim_Grob.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Tub Tim Grob</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Tub Tim Grob', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="destination-img">
+                                                    <img class="img-fluid rounded w-100"
+                                                        src="images/DessertsMenu/Banh_Janeuk.jpg" alt="">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5
+                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            Banh Ja'neuk</h5>
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
+                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="search-icon position-absolute top-3 end-3">
+                                                        <button onclick="addToCart('Banh Janeuk', 4.00)" class="btn btn-light text-primary rounded-circle">
+                                                            <i class="fas fa-shopping-cart fa-1x"></i>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -760,18 +1185,28 @@
                     </div>
                 </div>
             </div>
+
+            <div class="tab-class text-center">
+                <ul class="nav nav-pills custom-tabs">
+                    <li class="nav-item">
+                        <a class="nav-link dest-link" href="packages.php">
+                            <span> View More </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
         <!-- Destination End -->
 
         <!-- Packages Start -->
-        <div class="container-fluid packages py-0">
+        <!-- <div class="container-fluid packages py-0">
             <div class="container py-0">
                 <div class="mx-auto text-center mb-5" style="max-width: 900px;">
                     <h5 class="section-title px-3">Featured Dishes</h5>
                     <h1 class="mb-0">ANG KOR SIEM REAP</h1>
                 </div>
                 <div class="packages-carousel owl-carousel">
-                    <!-- Card-1 -->
+                    
                     <div class="packages-item">
                         <div class="packages-img">
                             <img src="Images/ALLRestaurants/Golden-Pumpkin-Restaurant-Front-View.jpg"
@@ -810,7 +1245,7 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Card-2 -->
+                    
                     <div class="packages-item">
                         <div class="packages-img">
                             <img src="Images/ALLRestaurants/JomNo.webp" class="img-fluid w-100 rounded-top" alt="Image"
@@ -849,7 +1284,7 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Card-3 -->
+                    
                     <div class="packages-item">
                         <div class="packages-img">
                             <img src="Images/ALLRestaurants/b4.jpg" class="img-fluid w-100 rounded-top" alt="Image"
@@ -890,7 +1325,7 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Card-4 -->
+                    
                     <div class="packages-item">
                         <div class="packages-img">
                             <img src="Images/ALLRestaurants/Malis.jpg" class="img-fluid w-100 rounded-top" alt="Image"
@@ -931,12 +1366,11 @@
                     </div>
                 </div>
             </div>
-        </div>
-
+        </div> -->
         <!-- Packages End -->
 
         <!-- Travel Guide Start -->
-        <div class="container-fluid guide py-3">
+        <div class="container-fluid bg-light guide py-3">
             <div class="container py-5">
                 <div class="mx-auto text-center mb-5" style="max-width: 900px;">
                     <h5 class="section-title px-3">Team behind the flavor</h5>
@@ -1159,8 +1593,93 @@
         </div>
         <!-- Travel Guide End -->
 
+        <!-- Tour Booking Start -->
+        <div class="booking-section mb-4">
+            <div class="container">
+                <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                    <h5 class="section-title px-3">ANGKOR</h5>
+                    <h1 class="mb-0">SIEM REAB</h1>
+                </div>
+                <div class="row align-items-center g-5">
+
+                    <!-- LEFT CONTENT -->
+                    <div class="col-lg-6 text-white">
+                        <h5 class="booking-subtitle py-2" style="color: #0C447C;">Reserve Table</h5>
+                        <h1 class="booking-title">Enjoy Dining in Siem Reap 🍽️</h1>
+                        <p class="booking-desc" style="color: #9CA3AF;">
+                            Book your table in seconds. Experience the best Khmer and international cuisine with a cozy
+                            atmosphere.
+                        </p>
+
+                        <div class="booking-features">
+                            <div>✔ Instant Confirmation</div>
+                            <div>✔ Best Price Guarantee</div>
+                            <div>✔ Free Cancellation</div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT FORM -->
+                    <div class="col-lg-6">
+                        <div class="booking-card">
+
+                            <h3 class="mb-4 text-center" style="color:#0C447C;">Book Your Table</h3>
+
+                            <form action="packages.php" method="POST">
+                                <div class="row g-3">
+
+                                    <div class="col-6">
+                                        <input type="text" name="customer_name" id="customer_name" class="form-control custom-input" placeholder="Your Name">
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input type="text" name="customer_phone" id="customer_phone" class="form-control custom-input" placeholder="Phone">
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input type="date" name="date" id="date" class="form-control custom-input">
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input type="time" name="time" id="time" class="form-control custom-input">
+                                    </div>
+
+                                    <div class="col-6">
+                                        <select name="persons" id="persons" class="form-select custom-input" placeholder="Number of People">
+                                            <option value="1 នាក់">1 Person</option>
+                                            <option value="2 នាក់">2 Person</option>
+                                            <option value="3 នាក់ឡើង">3+ Person</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <select name="tableType" id="tableType" class="form-select custom-input" placeholder="Indoor / Outdoor">
+                                            <option value="Indoor">Indoor</option>
+                                            <option value="Outdoor">Outdoor</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <textarea class="form-control custom-input" rows="3" name="message" id="message"
+                                            placeholder="Special Request"></textarea>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <a class="btn booking-btn w-100" data-bs-toggle="modal" data-bs-target="#cartModal"> Reserve Now </a>
+                                    </div>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- Tour Booking End -->
+
         <!-- Subscribe Start -->
-        <div class="container-fluid subscribe py-5">
+        <div class="container-fluid subscribe bg-light py-5">
             <div class="container text-center py-5">
                 <div class="mx-auto text-center" style="max-width: 900px;">
                     <h5 class="subscribe-title px-3">Stay Connected</h5>

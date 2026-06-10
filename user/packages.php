@@ -56,16 +56,11 @@ if (isset($_POST['btnBooking'])) {
         color: #FFF;
         background: #0C447C;
     }
-    /* Add Font Bayon to Item Name */
-    .pkg-name {
+
+    .dest-body .dest-title {
         font-family: 'Battambang', system-ui;
         font-size: 18px;
         font-weight: 600;
-    }
-    
-    /* Or target specifically */
-    .packages-items .pkg-name {
-        font-family: 'Battambang', system-ui;
     }
 </style>
 
@@ -91,7 +86,7 @@ if (isset($_POST['btnBooking'])) {
             <!-- Title -->
             <div class="mx-auto text-center mb-3" style="max-width: 900px;">
                 <h5 class="section-title px-3">Our Menus</h5>
-                <h1 class="mb-0">IN ANG KOR SIEM REAP</h1>
+                <h1 class="mb-0">IN ANGKOR SIEM REAP</h1>
             </div>
 
             <div class="tab-class text-center">
@@ -99,14 +94,14 @@ if (isset($_POST['btnBooking'])) {
                 <!-- Tabs -->
                 <ul class="nav nav-pills custom-tabs justify-content-center mb-3">
 
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a class="nav-link active" data-bs-toggle="pill" href="#tab-1">
                             <span>All</span>
                         </a>
-                    </li>
+                    </li> -->
 
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="pill" href="#tab-2">
+                        <a class="nav-link active" data-bs-toggle="pill" href="#tab-2">
                             <span>Foods</span>
                         </a>
                     </li>
@@ -131,347 +126,140 @@ if (isset($_POST['btnBooking'])) {
 
                 <div class="tab-content">
                     <!-- ================= TAB 1 : ALL ================= -->
-                    <div id="tab-1" class="tab-pane fade show active">
-                        <div class="packages-shell">
-                            <div class="packages-items">
-                                <?php
-                                $sql = "SELECT * FROM MenuItems WHERE Status='Available' ORDER BY MenuItemID ASC";
-                                $qr = $myCon->query($sql);
-                                while ($row = $qr->fetch_assoc()) {
-                                    echo '
-                                    <div class="pkg-item theme-blue">
-                                        <div class="pkg-accent"></div>
+                    <!-- <div id="tab-1" class="tab-pane fade show active p-2">
+                        <div class="destination-grid">
+                            <?php
+                            $sql = "SELECT * FROM MenuItems WHERE Status='Available' ORDER BY MenuItemID ASC";
+                            $qr = $myCon->query($sql);
+                            while ($row = $qr->fetch_assoc()) {
+                                $imagePath = 'images/trash/' . $row['Image'];
+                                echo '                                                            
+                                <div class="dest-item">
+                                    <div class="dest-img position-relative overflow-hidden rounded"
+                                        style="background-image: url(\'' . $imagePath . '\');background-size: cover; background-position: center; min-height: 300px;">
                                         
-                                        <div class="pkg-thumb overflow-hidden rounded">
-                                            <img src="images/trash/' . $row['Image'] . '"
-                                            alt="' . $row['ItemName'] . '" 
-                                            class="w-100 h-100 object-fit-cover">
-                                        </div>
-                                        
-                                        <div class="pkg-info">
-                                        <div class="pkg-name">' . $row['ItemName'] . '</div>
-                                            
-                                        <div class="pkg-meta">
-                                            Golden Pumpkin Restaurant · Siem Reap
-                                        </div>
-                                            
-                                        <div class="pkg-tags">
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-map-marker-alt"></i>
-                                                Taphul Road
-                                            </span>
-            
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-clock"></i>
-                                                Lunch & Dinner
-                                            </span>
-            
-                                            <span class="pkg-tag">
-                                                <i class="fa fa-user"></i>
-                                                Groups
-                                            </span>
+                                        <a href="img/destination-2.jpg" data-lightbox="destinations" class="dest-zoom">
+                                            <i class="fa fa-search-plus"></i>
+                                        </a>
+                                        <div class="dest-price">
+                                            $ ' . $row['Price'] . '
                                         </div>
                                     </div>
-                                            
-                                    <div class="pkg-right">
-                                        <div class="pkg-stars">★★★★</div>
-                                        <div>
-                                            <div class="pkg-price">$' . $row['Price'] . '</div>
-                                            <div class="pkg-price-lbl">per package</div>
-                                        </div>
-                                            
-                                        <button class="pkg-book-btn" onclick="addToCart(\'' . addslashes($row['ItemName']) . '\', ' . $row['Price'] . ')">
-                                            Add to cart
-                                        </button>
+                                    <div class="dest-body">
+                                        <h4 class="dest-title">' . $row['ItemName'] . '</h4>
+                                        <p class="dest-meta">Entertainment capital of the world</p>
+                                        <a href="#" class="dest-link">
+                                            View all places <i class="fa fa-arrow-right"></i>
+                                        </a>
                                     </div>
-                                    </div>';
-                                }
-                                ?>
-                            </div>
+                                </div>';
+                            }
+                            ?>
                         </div>
-                    </div>
+                    </div> -->
 
                     <!-- ================= TAB 2 : FOODS ================= -->
-                    <div id="tab-2" class="tab-pane fade">
-                        <div class="packages-shell">
-                            <div class="packages-items">
-                                <?php
-                                $sql = "SELECT * FROM MenuItems WHERE CategoryID = $foodCatID AND Status='Available' ORDER BY MenuItemID ASC";
-                                $qr = $myCon->query($sql);
-                                if ($qr->num_rows > 0) {
-                                    while ($row = $qr->fetch_assoc()) {
-                                        echo '
-                                        <div class="pkg-item theme-green">
-                                            <div class="pkg-accent"></div>
-                                            
-                                            <div class="pkg-thumb overflow-hidden rounded">
-                                                <img src="images/trash/' . $row['Image'] . '"
-                                                alt="' . $row['ItemName'] . '" 
-                                                class="w-100 h-100 object-fit-cover">
-                                            </div>
-                                            
-                                            <div class="pkg-info">
-                                            <div class="pkg-name">' . $row['ItemName'] . '</div>
-                                                
-                                                <div class="pkg-meta">
-                                                    Golden Pumpkin Restaurant · Siem Reap
-                                                </div>
-                                                
-                                                <div class="pkg-tags">
-                                                    <span class="pkg-tag">
-                                                        <i class="fa fa-map-marker-alt"></i>
-                                                        Taphul Road
-                                                    </span>
-                
-                                                    <span class="pkg-tag">
-                                                        <i class="fa fa-clock"></i>
-                                                        Lunch & Dinner
-                                                    </span>
-                
-                                                    <span class="pkg-tag">
-                                                        <i class="fa fa-user"></i>
-                                                        Groups
-                                                    </span>
-                                                </div>
-                                            </div>
-                                                
-                                            <div class="pkg-right">
-                                                <div class="pkg-stars">★★★★</div>
-                                                <div>
-                                                    <div class="pkg-price">$' . $row['Price'] . '</div>
-                                                    <div class="pkg-price-lbl">per package</div>
-                                                </div>
-                                                
-                                                <button class="pkg-book-btn" onclick="addToCart(\'' . addslashes($row['ItemName']) . '\', ' . $row['Price'] . ')">
-                                                    Add to cart
-                                                </button>
-                                            </div>
-                                        </div>';
-                                    }
-                                } else {
-                                    echo '<div class="text-center text-muted py-5">
-                                        <i class="fa fa-utensils fa-3x mb-3"></i>
-                                        <p>No food items available</p>
-                                    </div>';
-                                }
-                                ?>
-                            </div>
+                    <div id="tab-2" class="tab-pane fade show active p-2">
+                        <div class="destination-grid">
+                            <?php
+                            $sql = "SELECT * FROM MenuItems WHERE CategoryID = $foodCatID AND Status='Available' ORDER BY MenuItemID ASC";
+                            $qr = $myCon->query($sql);
+                            while ($row = $qr->fetch_assoc()) {
+                                $imagePath = 'images/trash/' . $row['Image'];
+                                echo '
+                                <div class="dest-item">
+                                    <div class="dest-img position-relative overflow-hidden rounded"
+                                        style="background-image: url(\'' . $imagePath . '\');background-size: cover; background-position: center; min-height: 300px;">
+                                        
+                                        <a href="img/destination-2.jpg" class="dest-zoom" data-bs-toggle="modal" data-bs-target="#cartModal">
+                                            <i class=" fas fa-shopping-cart"></i>
+                                        </a>
+                                        <div class="dest-price">
+                                            $ ' . $row['Price'] . '
+                                        </div>
+                                    </div>
+                                    <div class="dest-body">
+                                        <h4 class="dest-title">' . $row['ItemName'] . '</h4>
+                                        <p class="dest-meta">Entertainment capital of the world</p>
+                                        <a href="#" class="dest-link">
+                                            Add To Cart <i class="fa fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>';
+                            }
+                            ?>
                         </div>
-
                     </div>
 
                     <!-- ================= TAB 3 : DESSERT ================= -->
                     <div id="tab-3" class="tab-pane fade">
-                        <div class="packages-shell">
-                            <div class="packages-items">
-                                <?php
-                                $sql = "SELECT * FROM MenuItems WHERE CategoryID = $dessertCatID AND Status='Available' ORDER BY MenuItemID ASC";
-                                $qr = $myCon->query($sql);
-                                if ($qr->num_rows > 0) {
-                                    while ($row = $qr->fetch_assoc()) {
-                                        echo '
-                                        <div class="pkg-item theme-blue">
-                                            <div class="pkg-accent"></div>
-                                            
-                                            <div class="pkg-thumb overflow-hidden rounded">
-                                                <img src="images/trash/' . $row['Image'] . '"
-                                                alt="' . $row['ItemName'] . '" 
-                                                class="w-100 h-100 object-fit-cover">
-                                            </div>
-                                            
-                                            <div class="pkg-info">
-                                            <div class="pkg-name">' . $row['ItemName'] . '</div>
-                                                
-                                                <div class="pkg-meta">
-                                                    Golden Pumpkin Restaurant · Siem Reap
-                                                </div>
-                                                
-                                                <div class="pkg-tags">
-                                                    <span class="pkg-tag">
-                                                        <i class="fa fa-map-marker-alt"></i>
-                                                        Taphul Road
-                                                    </span>
-                
-                                                    <span class="pkg-tag">
-                                                        <i class="fa fa-clock"></i>
-                                                        Snack Time
-                                                    </span>
-                                                </div>
-                                            </div>
-                                                
-                                            <div class="pkg-right">
-                                                <div class="pkg-stars">★★★★</div>
-                                                <div>
-                                                    <div class="pkg-price">$' . $row['Price'] . '</div>
-                                                    <div class="pkg-price-lbl">per package</div>
-                                                </div>
-                                                
-                                                <button class="pkg-book-btn" onclick="addToCart(\'' . addslashes($row['ItemName']) . '\', ' . $row['Price'] . ')">
-                                                    Add to cart
-                                                </button>
-                                            </div>
-                                        </div>';
-                                    }
-                                } else {
-                                    echo '<div class="text-center text-muted py-5">
-                                        <i class="fa fa-birthday-cake fa-3x mb-3"></i>
-                                        <p>No dessert items available</p>
-                                    </div>';
-                                }
-                                ?>
-
-                            </div>
+                        <div class="destination-grid">
+                            <?php
+                            $sql = "SELECT * FROM MenuItems WHERE CategoryID = $dessertCatID AND Status='Available' ORDER BY MenuItemID ASC";
+                            $qr = $myCon->query($sql);
+                            while ($row = $qr->fetch_assoc()) {
+                                $imagePath = 'images/trash/' . $row['Image'];
+                                echo '
+                                <div class="dest-item">
+                                    <div class="dest-img position-relative overflow-hidden rounded"
+                                        style="background-image: url(\'' . $imagePath . '\');background-size: cover; background-position: center; min-height: 300px;">
+                                        
+                                        <a href="img/destination-2.jpg" data-lightbox="destinations" class="dest-zoom">
+                                            <i class=" fas fa-shopping-cart"></i>
+                                        </a>
+                                        <div class="dest-price">
+                                            $ ' . $row['Price'] . '
+                                        </div>
+                                    </div>
+                                    <div class="dest-body">
+                                        <h4 class="dest-title">' . $row['ItemName'] . '</h4>
+                                        <p class="dest-meta">Entertainment capital of the world</p>
+                                        <a href="#" class="dest-link">
+                                            Add To Cart <i class="fa fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>';
+                            }
+                            ?>
                         </div>
                     </div>
 
                     <!-- ================= TAB 4 : DRINKS ================= -->
                     <div id="tab-4" class="tab-pane fade">
-                        <div class="packages-shell">
-                            <div class="packages-items">
-                                <?php
-                                $sql = "SELECT * FROM MenuItems WHERE CategoryID = $drinkCatID  AND Status='Available' ORDER BY MenuItemID ASC";
-                                $qr = $myCon->query($sql);
-                                if ($qr->num_rows > 0) {
-                                    while ($row = $qr->fetch_assoc()) {
-                                        echo '
-                                        <div class="pkg-item theme-green">
-                                            <div class="pkg-accent"></div>
-                                            
-                                            <div class="pkg-thumb overflow-hidden rounded">
-                                                <img src="images/trash/' . $row['Image'] . '"
-                                                alt="' . $row['ItemName'] . '" 
-                                                class="w-100 h-100 object-fit-cover">
-                                            </div>
-                                            
-                                            <div class="pkg-info">
-                                            <div class="pkg-name">' . $row['ItemName'] . '</div>
-                                                
-                                                <div class="pkg-meta">
-                                                    Golden Pumpkin Restaurant · Siem Reap
-                                                </div>
-                                                
-                                                <div class="pkg-tags">
-                                                    <span class="pkg-tag">
-                                                        <i class="fa fa-map-marker-alt"></i>
-                                                        Taphul Road
-                                                    </span>
-                
-                                                    <span class="pkg-tag">
-                                                        <i class="fa fa-clock"></i>
-                                                        All Day
-                                                    </span>
-                                                </div>
-                                            </div>
-                                                
-                                            <div class="pkg-right">
-                                                <div class="pkg-stars">★★★★</div>
-                                                <div>
-                                                    <div class="pkg-price">$' . $row['Price'] . '</div>
-                                                    <div class="pkg-price-lbl">per package</div>
-                                                </div>
-                                                
-                                                <button class="pkg-book-btn" onclick="addToCart(\'' . addslashes($row['ItemName']) . '\', ' . $row['Price'] . ')">
-                                                    Add to cart
-                                                </button>
-                                            </div>
-                                        </div>';
-                                    }
-                                } else {
-                                    echo '<div class="text-center text-muted py-5">
-                                        <i class="fa fa-coffee fa-3x mb-3"></i>
-                                        <p>No drink items available</p>
-                                    </div>';
-                                }
-                                ?>
-
-                            </div>
+                        <div class="destination-grid">
+                            <?php
+                            $sql = "SELECT * FROM MenuItems WHERE CategoryID = $drinkCatID  AND Status='Available' ORDER BY MenuItemID ASC";
+                            $qr = $myCon->query($sql);
+                            while ($row = $qr->fetch_assoc()) {
+                                $imagePath = 'images/trash/' . $row['Image'];
+                                echo '
+                                <div class="dest-item">
+                                    <div class="dest-img position-relative overflow-hidden rounded"
+                                        style="background-image: url(\'' . $imagePath . '\');background-size: cover; background-position: center; min-height: 300px;">
+                                        
+                                        <a href="img/destination-2.jpg" data-lightbox="destinations" class="dest-zoom">
+                                            <i class=" fas fa-shopping-cart"></i>
+                                        </a>
+                                        <div class="dest-price">
+                                            $ ' . $row['Price'] . '
+                                        </div>
+                                    </div>
+                                    <div class="dest-body">
+                                        <h4 class="dest-title">' . $row['ItemName'] . '</h4>
+                                        <p class="dest-meta">Entertainment capital of the world</p>
+                                        <a href="#" class="dest-link">
+                                            Add To Cart <i class="fa fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>';
+                            }
+                            ?>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Destination End -->
-
-        <!-- Tour Booking Start -->
-        <div class="booking-section mb-4">
-            <div class="container">
-                <div class="row align-items-center g-5">
-
-                    <!-- LEFT CONTENT -->
-                    <div class="col-lg-6 text-white">
-                        <h5 class="booking-subtitle py-2" style="color: #0C447C;">Reserve Table</h5>
-                        <h1 class="booking-title">Enjoy Dining in Siem Reap 🍽️</h1>
-                        <p class="booking-desc" style="color: #9CA3AF;">
-                            Book your table in seconds. Experience the best Khmer and international cuisine with a cozy
-                            atmosphere.
-                        </p>
-
-                        <div class="booking-features">
-                            <div>✔ Instant Confirmation</div>
-                            <div>✔ Best Price Guarantee</div>
-                            <div>✔ Free Cancellation</div>
-                        </div>
-                    </div>
-
-                    <!-- RIGHT FORM -->
-                    <div class="col-lg-6">
-                        <div class="booking-card">
-
-                            <h3 class="mb-4 text-center" style="color:#0C447C;">Book Your Table</h3>
-
-                            <form action="packages.php" method="POST">
-                                <div class="row g-3">
-
-                                    <div class="col-6">
-                                        <input type="text" name="customer_name" id="customer_name" class="form-control custom-input" placeholder="Your Name">
-                                    </div>
-
-                                    <div class="col-6">
-                                        <input type="text" name="customer_phone" id="customer_phone" class="form-control custom-input" placeholder="Phone">
-                                    </div>
-
-                                    <div class="col-6">
-                                        <input type="date" name="date" id="date" class="form-control custom-input">
-                                    </div>
-
-                                    <div class="col-6">
-                                        <input type="time" name="time" id="time" class="form-control custom-input">
-                                    </div>
-
-                                    <div class="col-6">
-                                        <select name="persons" id="persons" class="form-select custom-input" placeholder="Number of People">
-                                            <option value="1 នាក់">1 Person</option>
-                                            <option value="2 នាក់">2 Person</option>
-                                            <option value="3 នាក់ឡើង">3+ Person</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-6">
-                                        <select name="tableType" id="tableType" class="form-select custom-input" placeholder="Indoor / Outdoor">
-                                            <option value="Indoor">Indoor</option>
-                                            <option value="Outdoor">Outdoor</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-12">
-                                        <textarea class="form-control custom-input" rows="3" name="message" id="message"
-                                            placeholder="Special Request"></textarea>
-                                    </div>
-
-                                    <div class="col-12">
-                                        <button class="btn booking-btn w-100" type="submit" name="btnBooking">Reserve Now</button>
-                                    </div>
-
-                                </div>
-                            </form>
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-        <!-- Tour Booking End -->
+        <!-- Destination End -->        
 
         <!-- Subscribe Start -->
         <div class="container-fluid subscribe py-5">
