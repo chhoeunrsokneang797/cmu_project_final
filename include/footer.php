@@ -48,13 +48,13 @@
 
                         <div class="footer-item d-flex flex-column">
 
-                            <a href=""><i class="fas fa-angle-right me-2"></i> Home</a>
-                            <a href=""><i class="fas fa-angle-right me-2"></i> Our Menu</a>
-                            <a href=""><i class="fas fa-angle-right me-2"></i> About Us</a>
+                            <a href="index.php"><i class="fas fa-angle-right me-2"></i> Home</a>
+                            <a href="menu.php"><i class="fas fa-angle-right me-2"></i> Our Menu</a>
+                            <a href="about.php"><i class="fas fa-angle-right me-2"></i> About Us</a>
                             <a href=""><i class="fas fa-angle-right me-2"></i> Meet the Chefs</a>
                             <a href=""><i class="fas fa-angle-right me-2"></i> Events & Specials</a>
-                            <a href=""><i class="fas fa-angle-right me-2"></i> Gallery</a>
-                            <a href=""><i class="fas fa-angle-right me-2"></i> Contact</a>
+                            <a href="gallery.php"><i class="fas fa-angle-right me-2"></i> Gallery</a>
+                            <a href="contact.php"><i class="fas fa-angle-right me-2"></i> Contact</a>
 
                         </div>
 

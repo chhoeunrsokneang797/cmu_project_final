@@ -7,6 +7,6 @@ $dbname="restaurantpos";
 $myCon = new mysqli($servername, $username, $password, $dbname);
 
 if($myCon->connect_error){
-    die("Connection Failed: " .$myCon->connect_error);
+    die("Connection Failed: ".$myCon->connect_error);
 }
 ?>

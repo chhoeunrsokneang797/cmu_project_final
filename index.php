@@ -1,81 +1,37 @@
-<?php
-include 'include/cn.php';
+<?php include 'include/cn.php';
 
-// --- Handle Registration ---
-if (isset($_POST['btnSaveRegister'])) {
-    $FullName = $_POST['FullName'] ?? '';
-    $Password = password_hash($_POST['Password'], PASSWORD_DEFAULT) ?? '';
-    $Phone    = $_POST['Phone'] ?? '';
-    $Email    = $_POST['Email'] ?? '';
-    $Address = $_POST['Address'] ?? '';
-
-    // Check if fields are empty
-    if (empty($FullName) || empty($Password) || empty($Phone) || empty($Email)) {
-        echo "<script>alert('Please fill in all required fields!');</script>";
-    } else {
-        $sql = "INSERT INTO customers (FullName, PasswordHash, Phone, Email, Address) VALUES ('$FullName', '$Password', '$Phone', '$Email', '$Address')";
-        $result = $myCon->prepare($sql);
-
-        if ($result) {
-            if ($result->execute()) {
-                echo "<script>alert('Registration Successful!');</script>";
-            } else {
-                echo "<script>alert('Error: " . $result->error . "');</script>";
-            }
-            $result->close();
-        } else {
-            echo "<script>alert('SQL Error: " . $myCon->error . "');</script>";
-        }
+$catResult = $myCon->query("SELECT CategoryID, CategoryName FROM Categories");
+while ($row = $catResult->fetch_assoc()) {
+    if ($row['CategoryName'] == 'Food') {
+        $foodCatID = $row['CategoryID'];
+    } elseif ($row['CategoryName'] == 'Dessert') {
+        $dessertCatID = $row['CategoryID'];
+    } elseif ($row['CategoryName'] == 'Drink') {
+        $drinkCatID = $row['CategoryID'];
     }
 }
 
-// --- Handle Login (By Email) ---
-if (isset($_POST['btnLogin'])) {
-    $Email = trim($_POST['Email']);
-    $Password = $_POST['Password'];
-
-    if (empty($Email) || empty($Password)) {
-        echo "<script> alert('Please enter email and password!'); </script>";
-    } else {
-        $result = mysqli_query($myCon, "SELECT * FROM customers WHERE Email='$Email'");
-
-        if (mysqli_num_rows($result) > 0) {
-            $row = mysqli_fetch_assoc($result);
-
-            if (password_verify($Password, $row['PasswordHash'])) {
-                $_SESSION['CustomerID'] = $row['CustomerID'];
-                $_SESSION['FullName'] = $row['FullName'];
-                $_SESSION['Role'] = $row['Role'];
-
-                if ($row['Role'] == 'Customer') {
-                    echo "<script>
-                                alert('Login Successful! Welcome " . $row['FullName'] . "');
-                                window.location='user/index.php';
-                            </script>";
-                } else {
-                    echo "<script>
-                                alert('Incorrect Password!');
-                                window.location='index.php';
-                            </script>";
-                }
-            }
-        } else {
-            $error = "<script>alert('Email not found! Please register first.');</script>";
-        }
-    }
-}
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <?php include 'include/head.php'; ?>
+    <?php include 'include/head.php' ?>
 </head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&family=Bayon&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+    .font-kh {
+        font-family: 'Kantumruy Pro', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+    }
+</style>
 
 <body>
-    <?php include 'include/topbar.php'; ?>
+    <?php include 'include/topbar.php' ?>
 
+    <!-- Navbar & Hero Start -->
     <div class="container-fluid position-relative p-0">
 
         <!-- Carousel Start -->
@@ -88,58 +44,58 @@ if (isset($_POST['btnLogin'])) {
                 </ol>
                 <div class="carousel-inner" role="listbox">
                     <div class="carousel-item active">
-                        <img src="Banners/hotel.png" class="img-fluid" alt="Image">
+                        <img src="Banners/front-of-resturant.png" class="img-fluid" alt="Image">
                         <div class="carousel-caption">
                             <div class="p-3" style="max-width: 900px;">
                                 <h4 class="text-white text-uppercase fw-bold mb-4" style="letter-spacing: 3px;">Welcome
                                     To</h4>
-                                <h2 class="display-4 text-capitalize text-white mb-4">Grand Hotel D'Angkor</h2>
+                                <h2 class="display-4 text-capitalize text-white mb-4">AngKor Siemreap Restaurant</h2>
                                 <p class="mb-5 fs-5">Lorem Ipsum is simply dummy text of the printing and typesetting
                                     industry. Lorem Ipsum has been the industry's standard dummy text ever since the
                                     1500s,
                                 </p>
                                 <div class="d-flex align-items-center justify-content-center">
                                     <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5"
-                                        href="#">Discover
-                                        Now</a>
+                                        href="menu.php">Discover Now
+                                    </a>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="carousel-item">
-                        <img src="Banners/bannerSR.avif" class="img-fluid" alt="Image">
+                        <img src="Banners/restaurant.png" class="img-fluid" alt="Image">
                         <div class="carousel-caption">
                             <div class="p-3" style="max-width: 900px;">
                                 <h4 class="text-white text-uppercase fw-bold mb-4" style="letter-spacing: 3px;">Welcome
                                     To</h4>
-                                <h2 class="display-4 text-capitalize text-white mb-4">ANG KOR SIEM REAP</h2>
+                                <h2 class="display-4 text-capitalize text-white mb-4">AngKor Siemreap Restaurant</h2>
                                 <p class="mb-5 fs-5">Lorem Ipsum is simply dummy text of the printing and typesetting
                                     industry. Lorem Ipsum has been the industry's standard dummy text ever since the
                                     1500s,
                                 </p>
                                 <div class="d-flex align-items-center justify-content-center">
                                     <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5"
-                                        href="#">Discover
-                                        Now</a>
+                                        href="menu.php">Discover Now
+                                    </a>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="carousel-item">
-                        <img src="Banners/templebayon.webp" class="img-fluid" alt="Image">
+                        <img src="Banners/wating-area.png" class="img-fluid" alt="Image">
                         <div class="carousel-caption">
                             <div class="p-3" style="max-width: 900px;">
                                 <h4 class="text-white text-uppercase fw-bold mb-4" style="letter-spacing: 3px;">Welcome
                                     To</h4>
-                                <h1 class="display-2 text-capitalize text-white mb-4">Bayon Temple</h1>
+                                <h2 class="display-4 text-capitalize text-white mb-4">AngKor Siemreap Restaurant</h2>
                                 <p class="mb-5 fs-5">Lorem Ipsum is simply dummy text of the printing and typesetting
                                     industry. Lorem Ipsum has been the industry's standard dummy text ever since the
                                     1500s,
                                 </p>
                                 <div class="d-flex align-items-center justify-content-center">
                                     <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5"
-                                        href="#">Discover
-                                        Now</a>
+                                        href="menu.php">Discover Now
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -194,7 +150,7 @@ if (isset($_POST['btnLogin'])) {
                     <!-- RIGHT: overlapping white card -->
                     <div class="about-card">
 
-                        <h2>Welcome to <em>ANG KOR<br>SIEM REAP</em></h2>
+                        <h2>Welcome to <em>ANGKOR<br>SIEM REAP</em></h2>
                         <div class="about-divider"></div>
 
                         <p>Seamless reservations, authentic Khmer cuisine, unforgettable dining moments. We connect you
@@ -247,7 +203,7 @@ if (isset($_POST['btnLogin'])) {
 
                         <!-- CTA buttons -->
                         <div class="about-cta">
-                            <a href="#" class="btn-primary-c">
+                            <a href="about.php" class="btn-primary-c">
                                 Read More <i class="fa fa-arrow-right" style="font-size:11px;"></i>
                             </a>
                             <a href="contact.php" class="btn-ghost-c">
@@ -263,7 +219,7 @@ if (isset($_POST['btnLogin'])) {
         <!-- About End -->
 
         <!-- Services Start -->
-        <div class="container-fluid bg-light service py-0">
+        <div class="container-fluid service py-0">
             <div class="container py-5">
                 <div class="mx-auto text-center mb-5" style="max-width: 900px;">
                     <h5 class="section-title px-3">Searvices</h5>
@@ -282,7 +238,7 @@ if (isset($_POST['btnLogin'])) {
                         <h4 class="svc-title">Quality Foods</h4>
                         <p class="svc-desc">Farm-fresh ingredients sourced daily. Authentic Khmer recipes perfected over
                             generations, served with modern elegance.</p>
-                        <a href="#" class="svc-link">Learn more <i class="fa fa-arrow-right"></i></a>
+                        <a href="services.php" class="svc-link">Learn more <i class="fa fa-arrow-right"></i></a>
                     </div>
 
                     <div class="svc-card">
@@ -294,7 +250,7 @@ if (isset($_POST['btnLogin'])) {
                         <h4 class="svc-title">Table Booking</h4>
                         <p class="svc-desc">Reserve your perfect table in seconds — choose your date, time, and seating
                             preference with instant confirmation.</p>
-                        <a href="#" class="svc-link">Learn more <i class="fa fa-arrow-right"></i></a>
+                        <a href="services.php" class="svc-link">Learn more <i class="fa fa-arrow-right"></i></a>
                     </div>
 
                     <!-- Card: Hotel Reservation -->
@@ -308,7 +264,7 @@ if (isset($_POST['btnLogin'])) {
                         <p class="svc-desc">From boutique guesthouses to 5-star resorts — handpicked accommodations
                             bookable
                             in just a few clicks.</p>
-                        <a href="#" class="svc-link">Learn more <i class="fa fa-arrow-right"></i></a>
+                        <a href="services.php" class="svc-link">Learn more <i class="fa fa-arrow-right"></i></a>
                     </div>
 
                     <!-- Card: 24/7 Support -->
@@ -321,7 +277,7 @@ if (isset($_POST['btnLogin'])) {
                         <h4 class="svc-title">24/7 Support</h4>
                         <p class="svc-desc">Our dedicated team is always here — day or night — to assist with changes,
                             special requests, or any questions.</p>
-                        <a href="#" class="svc-link">Learn more <i class="fa fa-arrow-right"></i></a>
+                        <a href="services.php" class="svc-link">Learn more <i class="fa fa-arrow-right"></i></a>
                     </div>
 
                 </div>
@@ -333,7 +289,7 @@ if (isset($_POST['btnLogin'])) {
         <div class="container-fluid destination py-3">
             <div class="container py-3">
                 <div class="mx-auto text-center mb-3" style="max-width: 900px;">
-                    <h5 class="section-title px-3">AngKor</h5>
+                    <h5 class="section-title px-3">Ang Kor</h5>
                     <h1 class="mb-0">SIEM REAB</h1>
                 </div>
                 <div class="tab-class text-center">
@@ -341,25 +297,25 @@ if (isset($_POST['btnLogin'])) {
                     <ul class="nav nav-pills custom-tabs">
 
                         <li class="nav-item">
-                            <a class="nav-link active" data-bs-toggle="pill" href="#tab-1">
+                            <a class="nav-link active" data-bs-toggle="pill" href="#tab-all">
                                 <span>All</span>
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" data-bs-toggle="pill" href="#tab-2">
+                            <a class="nav-link" data-bs-toggle="pill" href="#tab-Foods">
                                 <span>Foods</span>
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" data-bs-toggle="pill" href="#tab-3">
-                                <span>Desert</span>
+                            <a class="nav-link" data-bs-toggle="pill" href="#tab-Dessert">
+                                <span>Dessert</span>
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" data-bs-toggle="pill" href="#tab-4">
+                            <a class="nav-link" data-bs-toggle="pill" href="#tab-Drinks">
                                 <span>Drinks</span>
                             </a>
                         </li>
@@ -367,916 +323,244 @@ if (isset($_POST['btnLogin'])) {
                     </ul>
                     <div class="tab-content">
                         <!-- All Items -->
-                        <div id="tab-1" class="tab-pane fade show p-0 active">
+                        <div id="tab-all" class="tab-pane fade show active p-2">
                             <!-- <div class="row g-4 "> -->
-                            <div class="container-fluid packages py-0">
-                                <div class="container py-3">
-                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">AngKor</h5>
+                            <div class="container-fluid packages py-5">
+                                <div class="container py-2">
+                                    <!-- <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                                        <h5 class="section-title px-3">Ank Kor</h5>
                                         <h1 class="mb-0">SIEM REAB MENUS</h1>
-                                    </div>
+                                    </div> -->
                                     <div class="packages-carousel owl-carousel">
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
+                                        <?php
+                                        $sql = "SELECT * FROM MenuItems WHERE CategoryID = $foodCatID AND Status='Available' ORDER BY MenuItemID ASC";
+                                        $qr = $myCon->query($sql);
+                                        while ($row = $qr->fetch_assoc()) {
+                                            $imagePath = 'images/trash/' . $row['Image'];
+                                            echo '
+                                            <div class="destination-item">
                                                 <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/Prahok.webp" alt="">
+                                                    <img class="img-fluid rounded w-100" src="' . $imagePath . '"
+                                                        alt="' . $row['ItemName'] . '">
+                                                    <div class="destination-overlay p-2">
+                                                        <h5 class="btn btn-primary text-white rounded-pill border py-2 px-4 font-kh">
+                                                            ' . $row['ItemName'] . '
+                                                        </h5>
+
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">
+                                                                ANG KOR FOOD
+                                                            </h5>
+
+                                                            <!-- <span class="text-warning fw-bold">
+                                                                $ ' . $row['Price'] . ' , 2); 
+                                                            </span> -->
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="search-icon position-absolute top-3 end-3">
+
+                                                        <!-- <button
+                                                            onclick="addToCart(' . $row['ItemName'] . ', ' . $row['Price'] . ')"
+                                                            class="btn btn-light text-primary rounded-circle">
+
+                                                            <i class="fas fa-shopping-cart"></i>
+
+                                                        </button> -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            ';
+                                        }
+                                        ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Items-Foods -->
+                        <div id="tab-Foods" class="tab-pane fade">
+                            <!-- <div class="row g-4 "> -->
+                            <div class="container-fluid packages py-5">
+                                <div class="container py-2">
+                                    <!-- <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                                        <h5 class="section-title px-3">Ank Kor</h5>
+                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
+                                    </div> -->
+                                    <div class="packages-carousel owl-carousel">
+                                        <?php
+                                        $sql = "SELECT * FROM MenuItems WHERE CategoryID = $foodCatID AND Status='Available' ORDER BY MenuItemID ASC";
+                                        $qr = $myCon->query($sql);
+                                        while ($row = $qr->fetch_assoc()) {
+                                            $imagePath = 'images/trash/' . $row['Image'];
+                                            echo '
+                                                <div class="destination-item">
+                                                    <div class="destination-img">
+                                                        <img class="img-fluid rounded w-100" src="' . $imagePath . '"
+                                                            alt="' . $row['ItemName'] . '">
                                                     <div class="destination-overlay p-2">
                                                         <h5 class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Prahok</h5>
-                                                        <div class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold ms-auto">$4.00</span>
+                                                            ' . $row['ItemName'] . '
+                                                        </h5>
+
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">
+                                                                ANG KOR FOOD
+                                                            </h5>
+                                                            <!-- <span class="text-warning fw-bold">
+                                                                $ ' . $row['Price'] . ' , 2); 
+                                                            </span> -->
                                                         </div>
                                                     </div>
+
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <!-- <button onclick="addToCart()" class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        <!-- <button
+                                                            onclick="addToCart(' . $row['ItemName'] . ', ' . $row['Price'] . ')"
+                                                            class="btn btn-light text-primary rounded-circle">
+
+                                                            <i class="fas fa-shopping-cart"></i>
+
                                                         </button> -->
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/LokLak.webp" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Lok Lak</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold ms-auto">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/Amok.webp" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Amok Fish</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/PrahokKtiss.webp" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Prahok Ktiss</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                            </div>';
+                                        }
+                                        ?>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Foods Items -->
-                        <div id="tab-2" class="tab-pane fade show p-0">
+                        <!-- Items-Dessert -->
+                        <div id="tab-Dessert" class="tab-pane fade">
                             <!-- <div class="row g-4 "> -->
-                            <div class="container-fluid packages py-2">
-                                <div class="container py-3">
-                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">AngKor</h5>
+                            <div class="container-fluid packages py-5">
+                                <div class="container py-2">
+                                    <!-- <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                                        <h5 class="section-title px-3">Ank Kor</h5>
                                         <h1 class="mb-0">SIEM REAB MENUS</h1>
-                                    </div>
+                                    </div> -->
                                     <div class="packages-carousel owl-carousel">
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded" src="Images/foodsMenu/Pork-rice.jpg"
-                                                        alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Pork Rice</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/Red-curry.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Khmer red Curry</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/Sour-soup.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Sour Soup</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/rice-noodles.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Rice Noodles</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Dessert Items -->
-                        <div id="tab-3" class="tab-pane fade show p-0">
-                            <!-- <div class="row g-4 "> -->
-                            <div class="container-fluid packages py-2">
-                                <div class="container py-3">
-                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">AngKor</h5>
-                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
-                                    </div>
-                                    <div class="packages-carousel owl-carousel">
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Sankhya_Lapov.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Sankhya Lapov</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/NomLort.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Nom Lort</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Tub_Tim_Grob.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Tub Tim Grob</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Banh_Ja'neuk.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Banh Ja'neuk</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Drinks Items -->
-                        <div id="tab-4" class="tab-pane fade show p-0">
-                            <!-- <div class="row g-4 "> -->
-                            <div class="container-fluid packages py-2">
-                                <div class="container py-3">
-                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">AngKor</h5>
-                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
-                                    </div>
-                                    <div class="packages-carousel owl-carousel">
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Sankhya_Lapov.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Sankhya Lapov</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/NomLort.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Nom Lort</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Tub_Tim_Grob.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Tub Tim Grob</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="images/DessertsMenu/Banh_Janeuk.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Banh Ja'neuk</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-content">
-                        <!-- All Items -->
-                        <div id="tab-1" class="tab-pane fade show p-0 active">
-                            <!-- <div class="row g-4 "> -->
-                            <div class="container-fluid packages py-0">
-                                <div class="container py-3">
-                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">AngKor</h5>
-                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
-                                    </div>
-                                    <div class="packages-carousel owl-carousel">
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/Prahok.webp" alt="">
+                                        <?php
+                                        $sql = "SELECT * FROM MenuItems WHERE CategoryID = $dessertCatID AND Status='Available' ORDER BY MenuItemID ASC";
+                                        $qr = $myCon->query($sql);
+                                        while ($row = $qr->fetch_assoc()) {
+                                            $imagePath = 'images/trash/' . $row['Image'];
+                                            echo '
+                                                <div class="destination-item">
+                                                    <div class="destination-img">
+                                                        <img class="img-fluid rounded w-100" src="' . $imagePath . '"
+                                                            alt="' . $row['ItemName'] . '">
                                                     <div class="destination-overlay p-2">
                                                         <h5 class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Prahok</h5>
-                                                        <div class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold ms-auto">$4.00</span>
+                                                            ' . $row['ItemName'] . '
+                                                        </h5>
+
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between w-100">
+                                                            <h5 class="text-white mb-0">
+                                                                ANG KOR FOOD
+                                                            </h5>
+                                                            <!-- <span class="text-warning fw-bold">
+                                                                $ ' . $row['Price'] . ' , 2); 
+                                                            </span> -->
                                                         </div>
                                                     </div>
+
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <!-- <button onclick="addToCart()" class="btn btn-light text-primary rounded-circle">
-                                                            <i class="fas fa-shopping-cart fa-1x"></i>
+                                                        <!-- <button
+                                                            onclick="addToCart(' . $row['ItemName'] . ', ' . $row['Price'] . ')"
+                                                            class="btn btn-light text-primary rounded-circle">
+
+                                                            <i class="fas fa-shopping-cart"></i>
+
                                                         </button> -->
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/LokLak.webp" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Lok Lak</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold ms-auto">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/Amok.webp" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Amok Fish</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/PrahokKtiss.webp" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Prahok Ktiss</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                            </div>';
+                                        }
+                                        ?>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Foods Items -->
-                        <div id="tab-2" class="tab-pane fade show p-0">
+                        <!-- Items-Drinks -->
+                        <div id="tab-Drinks" class="tab-pane fade">
                             <!-- <div class="row g-4 "> -->
-                            <div class="container-fluid packages py-2">
-                                <div class="container py-3">
-                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">AngKor</h5>
+                            <div class="container-fluid packages py-5">
+                                <div class="container py-2">
+                                    <!-- <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                                        <h5 class="section-title px-3">Ank Kor</h5>
                                         <h1 class="mb-0">SIEM REAB MENUS</h1>
-                                    </div>
+                                    </div> -->
                                     <div class="packages-carousel owl-carousel">
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded" src="Images/foodsMenu/Pork-rice.jpg"
-                                                        alt="">
+                                        <?php
+                                        $sql = "SELECT * FROM MenuItems WHERE CategoryID = $drinkCatID AND Status='Available' ORDER BY MenuItemID ASC";
+                                        $qr = $myCon->query($sql);
+                                        while ($row = $qr->fetch_assoc()) {
+                                            $imagePath = 'images/trash/' . $row['Image'];
+                                            echo '
+                                                <div class="destination-item">
+                                                    <div class="destination-img">
+                                                        <img class="img-fluid rounded w-100" src="' . $imagePath . '"
+                                                            alt="' . $row['ItemName'] . '">
                                                     <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Pork Rice</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                                        <h5 class="btn btn-primary text-white rounded-pill border py-2 px-4">
+                                                            ' . $row['ItemName'] . '
+                                                        </h5>
 
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/Red-curry.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Khmer red Curry</h5>
                                                         <div
                                                             class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
+                                                            <h5 class="text-white mb-0">
+                                                                ANG KOR FOOD
+                                                            </h5>
+                                                            <!-- <span class="text-warning fw-bold">
+                                                                $ ' . $row['Price'] . ' , 2); 
+                                                            </span> -->
                                                         </div>
                                                     </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
 
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/Sour-soup.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Sour Soup</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
                                                     <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                                        <!-- <button
+                                                            onclick="addToCart(' . $row['ItemName'] . ', ' . $row['Price'] . ')"
+                                                            class="btn btn-light text-primary rounded-circle">
 
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/foodsMenu/rice-noodles.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Rice Noodles</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
+                                                            <i class="fas fa-shopping-cart"></i>
+
+                                                        </button> -->
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </div>
+                                            </div>';
+                                        }
+                                        ?>
+
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Dessert Items -->
-                        <div id="tab-3" class="tab-pane fade show p-0">
-                            <!-- <div class="row g-4 "> -->
-                            <div class="container-fluid packages py-2">
-                                <div class="container py-3">
-                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">AngKor</h5>
-                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
-                                    </div>
-                                    <div class="packages-carousel owl-carousel">
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Sankhya_Lapov.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Sankhya Lapov</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/NomLort.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Nom Lort</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Tub_Tim_Grob.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Tub Tim Grob</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Banh_Ja'neuk.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Banh Ja'neuk</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Drinks Items -->
-                        <div id="tab-4" class="tab-pane fade show p-0">
-                            <!-- <div class="row g-4 "> -->
-                            <div class="container-fluid packages py-2">
-                                <div class="container py-3">
-                                    <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                                        <h5 class="section-title px-3">AngKor</h5>
-                                        <h1 class="mb-0">SIEM REAB MENUS</h1>
-                                    </div>
-                                    <div class="packages-carousel owl-carousel">
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Sankhya_Lapov.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Sankhya Lapov</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/NomLort.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Nom Lort</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="Images/DessertsMenu/Tub_Tim_Grob.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Tub Tim Grob</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row g-3">
-                                            <div class="col-lg-12">
-                                                <div class="destination-img">
-                                                    <img class="img-fluid rounded w-100"
-                                                        src="images/DessertsMenu/Banh_Janeuk.jpg" alt="">
-                                                    <div class="destination-overlay p-2">
-                                                        <h5
-                                                            class="btn btn-primary text-white rounded-pill border py-2 px-4">
-                                                            Banh Ja'neuk</h5>
-                                                        <div
-                                                            class="d-flex align-items-center justify-content-between w-100">
-                                                            <h5 class="text-white mb-0">ANGKOR FOOD</h5>
-                                                            <span class="text-warning fw-bold">$4.00</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="search-icon position-absolute top-3 end-3">
-                                                        <a onclick="return confirm('Please register and login to continue!')">
-                                                            <i class=" fas fa-shopping-cart btn btn-light text-primary fa-1x rounded-circle"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="tab-class text-center">
-                <ul class="nav nav-pills custom-tabs">
-                    <li class="nav-item">
-                        <a class="nav-link dest-link" href="packages.php">
-                            <span> View More </span>
-                        </a>
-                    </li>
-                </ul>
             </div>
         </div>
         <!-- Destination End -->
 
         <!-- Packages Start -->
-        <!-- <div class="container-fluid packages py-0">
+        <div class="container-fluid packages py-0">
             <div class="container py-0">
                 <div class="mx-auto text-center mb-5" style="max-width: 900px;">
                     <h5 class="section-title px-3">Featured Dishes</h5>
-                    <h1 class="mb-0">ANGKOR SIEM REAP</h1>
+                    <h1 class="mb-0">ANG KOR SIEM REAP</h1>
                 </div>
                 <div class="packages-carousel owl-carousel">
-                    
+
                     <div class="packages-item">
                         <div class="packages-img">
-                            <img src="Images/ALLRestaurants/Golden-Pumpkin-Restaurant-Front-View.jpg"
+                            <img src="Banners/inside-restaurant1.png"
                                 class="img-fluid w-100 rounded-top" alt="Image" style="height: 250px;">
                             <div class="packages-info d-flex border border-start-0 border-end-0 position-absolute"
                                 style="width: 100%; bottom: 0; left: 0; z-index: 5;">
@@ -1312,10 +596,10 @@ if (isset($_POST['btnLogin'])) {
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="packages-item">
                         <div class="packages-img">
-                            <img src="Images/ALLRestaurants/JomNo.webp" class="img-fluid w-100 rounded-top" alt="Image"
+                            <img src="Banners/inside-restaurant2.png" class="img-fluid w-100 rounded-top" alt="Image"
                                 style="height: 250px;">
                             <div class="packages-info d-flex border border-start-0 border-end-0 position-absolute"
                                 style="width: 100%; bottom: 0; left: 0; z-index: 5;">
@@ -1351,10 +635,10 @@ if (isset($_POST['btnLogin'])) {
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="packages-item">
                         <div class="packages-img">
-                            <img src="Images/ALLRestaurants/b4.jpg" class="img-fluid w-100 rounded-top" alt="Image"
+                            <img src="Banners/inside-restaurant3.png" class="img-fluid w-100 rounded-top" alt="Image"
                                 style="height: 250px;">
                             <div class="packages-info d-flex border border-start-0 border-end-0 position-absolute"
                                 style="width: 100%; bottom: 0; left: 0; z-index: 5;">
@@ -1392,10 +676,10 @@ if (isset($_POST['btnLogin'])) {
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="packages-item">
                         <div class="packages-img">
-                            <img src="Images/ALLRestaurants/Malis.jpg" class="img-fluid w-100 rounded-top" alt="Image"
+                            <img src="Banners/inside-restaurant4.png" class="img-fluid w-100 rounded-top" alt="Image"
                                 style="height: 250px;">
                             <div class="packages-info d-flex border border-start-0 border-end-0 position-absolute"
                                 style="width: 100%; bottom: 0; left: 0; z-index: 5;">
@@ -1433,7 +717,7 @@ if (isset($_POST['btnLogin'])) {
                     </div>
                 </div>
             </div>
-        </div> -->
+        </div>
         <!-- Packages End -->
 
         <!-- Travel Guide Start -->
@@ -1660,93 +944,8 @@ if (isset($_POST['btnLogin'])) {
         </div>
         <!-- Travel Guide End -->
 
-        <!-- Tour Booking Start -->
-        <div class="booking-section mb-4">
-            <div class="container">
-                <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                    <h5 class="section-title px-3">ANGKOR</h5>
-                    <h1 class="mb-0">SIEM REAB</h1>
-                </div>
-                <div class="row align-items-center g-5">
-
-                    <!-- LEFT CONTENT -->
-                    <div class="col-lg-6 text-white">
-                        <h5 class="booking-subtitle py-2" style="color: #0C447C;">Reserve Table</h5>
-                        <h1 class="booking-title">Enjoy Dining in Siem Reap 🍽️</h1>
-                        <p class="booking-desc" style="color: #9CA3AF;">
-                            Book your table in seconds. Experience the best Khmer and international cuisine with a cozy
-                            atmosphere.
-                        </p>
-
-                        <div class="booking-features">
-                            <div>✔ Instant Confirmation</div>
-                            <div>✔ Best Price Guarantee</div>
-                            <div>✔ Free Cancellation</div>
-                        </div>
-                    </div>
-
-                    <!-- RIGHT FORM -->
-                    <div class="col-lg-6">
-                        <div class="booking-card">
-
-                            <h3 class="mb-4 text-center" style="color:#0C447C;">Book Your Table</h3>
-
-                            <form action="packages.php" method="POST">
-                                <div class="row g-3">
-
-                                    <div class="col-6">
-                                        <input type="text" name="customer_name" id="customer_name" class="form-control custom-input" placeholder="Your Name">
-                                    </div>
-
-                                    <div class="col-6">
-                                        <input type="text" name="customer_phone" id="customer_phone" class="form-control custom-input" placeholder="Phone">
-                                    </div>
-
-                                    <div class="col-6">
-                                        <input type="date" name="date" id="date" class="form-control custom-input">
-                                    </div>
-
-                                    <div class="col-6">
-                                        <input type="time" name="time" id="time" class="form-control custom-input">
-                                    </div>
-
-                                    <div class="col-6">
-                                        <select name="persons" id="persons" class="form-select custom-input" placeholder="Number of People">
-                                            <option value="1 នាក់">1 Person</option>
-                                            <option value="2 នាក់">2 Person</option>
-                                            <option value="3 នាក់ឡើង">3+ Person</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-6">
-                                        <select name="tableType" id="tableType" class="form-select custom-input" placeholder="Indoor / Outdoor">
-                                            <option value="Indoor">Indoor</option>
-                                            <option value="Outdoor">Outdoor</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-12">
-                                        <textarea class="form-control custom-input" rows="3" name="message" id="message"
-                                            placeholder="Special Request"></textarea>
-                                    </div>
-
-                                    <div class="col-12">
-                                        <a class="btn booking-btn w-100" onclick="return confirm('Please register and login to continue!')"> Reserve Now </a>
-                                    </div>
-
-                                </div>
-                            </form>
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-        <!-- Tour Booking End -->
-
         <!-- Subscribe Start -->
-        <div class="container-fluid subscribe py-5">
+        <div class="container-fluid subscribe bg-light py-5">
             <div class="container text-center py-5">
                 <div class="mx-auto text-center" style="max-width: 900px;">
                     <h5 class="subscribe-title px-3">Stay Connected</h5>
@@ -1768,121 +967,15 @@ if (isset($_POST['btnLogin'])) {
         </div>
         <!-- Subscribe End -->
 
-        <!-- REGISTER MODAL -->
-        <div class="modal fade" id="registerModal" tabindex="-1">
-            <div class="modal-dialog modal-fullscreen-md-down modal-md modal-dialog-scrollable">
-                <div class="modal-content border-0 shadow-lg rounded-4">
-                    <div class="modal-header bg-primary">
-                        <h4 class="modal-title fw-bold text-white">
-                            <i class="fas fa-clipboard-list me-2"></i>Register Form
-                        </h4>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                    </div>
-
-                    <form action="" method="POST">
-                        <div class="modal-body bg-light">
-                            <div class="row g-3">
-                                <div class="col-12 col-lg-12">
-                                    <div class="card border-0 shadow-sm">
-                                        <div class="card-header bg-white">
-                                            <h5 class="mb-0"><i class="fas fa-user-circle me-2 text-primary"></i>Customer Information</h5>
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <!-- MATCH WITH DATABASE COLUMNS -->
-                                                <div class="col-md-6 mb-3">
-                                                    <label class="form-label">Full Name</label>
-                                                    <input type="text" name="FullName" class="form-control" required>
-                                                </div>
-                                                <div class="col-md-6 mb-3">
-                                                    <label class="form-label">Password</label>
-                                                    <input type="password" name="Password" class="form-control" required>
-                                                </div>
-                                                <div class="col-md-6 mb-3">
-                                                    <label class="form-label">Phone Number</label>
-                                                    <input type="text" name="Phone" class="form-control" required>
-                                                </div>
-                                                <div class="col-md-6 mb-3">
-                                                    <label class="form-label">Email</label>
-                                                    <input type="email" name="Email" class="form-control" required>
-                                                </div>
-                                                <div class="col-12 mb-3">
-                                                    <label class="form-label">Address</label>
-                                                    <textarea name="Address" class="form-control" rows="3"></textarea>
-                                                </div>
-                                                <div class="col-12 mb-3">
-                                                    <button type="submit" name="btnSaveRegister" class="btn btn-primary w-100 mt-2">
-                                                        Register
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- LOGIN MODAL -->
-        <div class="modal fade" id="loginModal" tabindex="-1">
-            <div class="modal-dialog modal-fullscreen-md-down modal-md modal-dialog-scrollable">
-                <div class="modal-content border-0 shadow-lg rounded-4">
-                    <div class="modal-header bg-primary">
-                        <h4 class="modal-title fw-bold text-white">
-                            <i class="fas fa-clipboard-list me-2"></i>Login Form
-                        </h4>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                    </div>
-
-                    <form action="" method="POST">
-                        <div class="modal-body bg-light">
-                            <div class="row g-3">
-                                <div class="col-12 col-lg-12">
-                                    <div class="card border-0 shadow-sm">
-                                        <div class="card-header bg-white">
-                                            <h5 class="mb-0"><i class="fas fa-user-circle me-2 text-primary"></i>Customer Login</h5>
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <!-- Changed to Email -->
-                                                <div class="col-md-12 mb-3">
-                                                    <label class="form-label">Email</label>
-                                                    <input type="Email" name="Email" class="form-control" required>
-                                                </div>
-                                                <div class="col-md-12 mb-3">
-                                                    <label class="form-label">Password</label>
-                                                    <input type="Password" name="Password" class="form-control" required>
-                                                </div>
-                                                <div class="col-12 mb-3">
-                                                    <button type="submit" name="btnLogin" class="btn btn-primary w-100 mt-2">
-                                                        Login
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
-        </div>
-
+        <!-- Footer Start -->
         <?php include 'include/footer.php'; ?>
 
+        <!-- Copyright Start -->
         <?php include 'include/copyright.php'; ?>
-    </div>
 
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top">
-        <i class="fa fa-arrow-up"></i>
-    </a>
+        <!-- Cart Button -->
+        <?php include 'include/cart_btn.php'; ?>
+    </div>
 
     <!-- JavaScript Libraries -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
@@ -1892,8 +985,303 @@ if (isset($_POST['btnLogin'])) {
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="lib/lightbox/js/lightbox.min.js"></script>
 
+
+    <!-- Template Javascript -->
     <script src="js/main.js"></script>
 
+    <!-- JavaScript -->
+    <script>
+        // Load the cart from localStorage, or initialize an empty array
+        let cart = [];
+        try {
+            cart = JSON.parse(localStorage.getItem('cart')) || [];
+        } catch (e) {
+            cart = [];
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function addToCart(name, price) {
+            const existing = cart.find(i => i.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({
+                    name,
+                    price,
+                    qty: 1
+                });
+            }
+            saveCart();
+            showCartToast(name);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartTax = document.getElementById('cartTax');
+            const grandTotal = document.getElementById('grandTotal');
+
+            let subtotal = 0;
+
+            if (cartItems) {
+                cartItems.innerHTML = '';
+                cart.forEach((item, i) => {
+                    subtotal += item.price * item.qty;
+                    cartItems.innerHTML += `
+                <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small class="text-muted">
+                            $${item.price.toFixed(2)} ×
+                            <button class="btn btn-sm btn-outline-secondary px-1 py-0" onclick="changeQty(${i}, -1)">−</button>
+                            ${item.qty}
+                            <button class="btn btn-sm btn-outline-secondary px-1 py-0" onclick="changeQty(${i}, 1)">+</button>
+                        </small>
+                    </div>
+                    <div>
+                        <strong>$${(item.price * item.qty).toFixed(2)}</strong>
+                        <button class="btn btn-sm btn-danger ms-2" onclick="removeItem(${i})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>`;
+                });
+            } else {
+                subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            }
+
+            const tax = subtotal * 0.10;
+            if (cartTotal) cartTotal.textContent = subtotal.toFixed(2);
+            if (cartTax) cartTax.textContent = tax.toFixed(2);
+            if (grandTotal) grandTotal.textContent = (subtotal + tax).toFixed(2);
+
+            const totalQty = cart.reduce((a, i) => a + i.qty, 0);
+            document.querySelectorAll('#cartCount').forEach(el => {
+                el.textContent = totalQty;
+            });
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+            updateOrderItemsSummary();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+            updateOrderItemsSummary();
+        }
+
+        // Fallback toggle function if it's missing elsewhere in your scripts
+        function toggleBookingTable() {
+            const orderTypeEl = document.getElementById('orderType');
+            const bookingSection = document.getElementById('bookingSection'); // Adjust ID if needed
+            if (orderTypeEl && bookingSection) {
+                if (orderTypeEl.value === 'Dine In') {
+                    bookingSection.classList.remove('d-none');
+                } else {
+                    bookingSection.classList.add('d-none');
+                }
+            }
+        }
+
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            const customerName = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const orderType = document.getElementById('orderType').value;
+            const customerType = document.getElementById('customerType').value;
+
+            if (!customerName || !phone) {
+                alert('Please fill in Customer Name and Phone Number.');
+                return;
+            }
+
+            const payload = {
+                customerName,
+                phone,
+                email,
+                address,
+                customerType,
+                orderType,
+                items: cart
+            };
+
+            fetch('place_order.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Order #' + data.orderID + ' placed successfully!');
+                        cart = [];
+                        saveCart();
+                        updateCartUI();
+                        bootstrap.Modal.getInstance(document.getElementById('cartModal')).hide();
+                    } else {
+                        alert('❌ Error: ' + data.message);
+                    }
+                })
+                .catch(err => {
+                    alert('❌ Network error: ' + err);
+                });
+        }
+
+        function updateCustomerSummary() {
+            // Use optional chaining or fallbacks to prevent errors if elements don't exist
+            const name = document.getElementById('customerName')?.value || '';
+            const phone = document.getElementById('phoneNumber')?.value || '';
+            const email = document.getElementById('email')?.value || '';
+            const orderType = document.getElementById('orderType')?.value || '';
+            const customerType = document.getElementById('customerType')?.value || '';
+
+            const tableNumber = document.getElementById('tableNumber')?.value || '';
+            const reservationDate = document.getElementById('reservationDate')?.value || '';
+            const reservationTime = document.getElementById('reservationTime')?.value || '';
+            const tableRequests = document.getElementById('tableRequests')?.value || '';
+
+            // Safely update DOM text
+            if (document.getElementById('summaryName')) document.getElementById('summaryName').textContent = name || '-';
+            if (document.getElementById('summaryPhone')) document.getElementById('summaryPhone').textContent = phone || '-';
+            if (document.getElementById('summaryEmail')) document.getElementById('summaryEmail').textContent = email || '-';
+            if (document.getElementById('summaryOrderType')) document.getElementById('summaryOrderType').textContent = orderType || '-';
+            if (document.getElementById('summaryCustomerType')) document.getElementById('summaryCustomerType').textContent = customerType || '-';
+
+            if (document.getElementById('summaryTable')) document.getElementById('summaryTable').textContent = tableNumber || '-';
+            if (document.getElementById('summaryDate')) document.getElementById('summaryDate').textContent = reservationDate || '-';
+            if (document.getElementById('summaryTime')) document.getElementById('summaryTime').textContent = reservationTime || '-';
+            if (document.getElementById('summaryRequests')) document.getElementById('summaryRequests').textContent = tableRequests || '-';
+        }
+
+        function updateOrderItemsSummary() {
+            const summaryOrderItems = document.getElementById('summaryOrderItems');
+            if (!summaryOrderItems) return;
+
+            if (cart.length === 0) {
+                summaryOrderItems.innerHTML = '<p class="text-muted mb-0">No items in cart</p>';
+                return;
+            }
+
+            let html = '';
+            cart.forEach((item, i) => {
+                const itemTotal = item.price * item.qty;
+                html += `
+            <div class="d-flex justify-content-between align-items-center border-bottom py-1">
+                <div class="flex-grow-1">
+                    <span>${item.name}</span>
+                    <small class="text-muted">($${item.price.toFixed(2)} × ${item.qty})</small>
+                </div>
+                <strong>$${itemTotal.toFixed(2)}</strong>
+            </div>`;
+            });
+
+            summaryOrderItems.innerHTML = html;
+        }
+
+        // Single DOMContentLoaded handler
+        document.addEventListener('DOMContentLoaded', function() {
+            // Attach listener safely if elements exist
+            if (document.getElementById('customerName')) document.getElementById('customerName').addEventListener('input', updateCustomerSummary);
+            if (document.getElementById('phoneNumber')) document.getElementById('phoneNumber').addEventListener('input', updateCustomerSummary);
+            if (document.getElementById('email')) document.getElementById('email').addEventListener('input', updateCustomerSummary);
+            if (document.getElementById('customerType')) document.getElementById('customerType').addEventListener('change', updateCustomerSummary);
+
+            if (document.getElementById('orderType')) {
+                document.getElementById('orderType').addEventListener('change', function() {
+                    toggleBookingTable();
+                    updateCustomerSummary();
+                });
+            }
+
+            if (document.getElementById('tableNumber')) document.getElementById('tableNumber').addEventListener('change', updateCustomerSummary);
+            if (document.getElementById('reservationDate')) document.getElementById('reservationDate').addEventListener('input', updateCustomerSummary);
+            if (document.getElementById('reservationTime')) document.getElementById('reservationTime').addEventListener('input', updateCustomerSummary);
+            if (document.getElementById('tableRequests')) document.getElementById('tableRequests').addEventListener('input', updateCustomerSummary);
+
+            // Run setup functions
+            toggleBookingTable();
+            updateCustomerSummary();
+            updateOrderItemsSummary();
+            updateCartUI();
+        });
+
+        function showPaymentSection() {
+            document.getElementById("paymentSection").classList.remove("d-none");
+            document.getElementById("paymentSection").scrollIntoView({
+                behavior: "smooth"
+            });
+            document.getElementById("proceedBtn").classList.add("d-none");
+            document.getElementById("confirmBtn").classList.remove("d-none");
+
+            let total = document.getElementById("grandTotal").innerText;
+            document.getElementById("payTotal").value = total;
+        }
+
+        if (document.getElementById('cartModal')) {
+            document.getElementById('cartModal').addEventListener('show.bs.modal', function(e) {
+                const btn = e.relatedTarget;
+                const id = btn?.getAttribute('data-orderid');
+                const total = parseFloat(btn?.getAttribute('data-total'));
+                if (!isNaN(total)) {
+                    document.getElementById('payOrderID').value = id;
+                    document.getElementById('payTotal').value = total;
+                    document.getElementById('summaryTotal').textContent = '$' + total.toFixed(2);
+                    document.getElementById('qrAmountDisplay').textContent = '$' + total.toFixed(2);
+                    document.getElementById('bankAmtDisplay').textContent = '$' + total.toFixed(2);
+                }
+            });
+        }
+
+        function switchPayTab(method, el) {
+            document.querySelectorAll('.pay-panel').forEach(p => p.classList.add('d-none'));
+            document.querySelectorAll('.pay-tab-btn').forEach(b => b.classList.remove('active', 'btn-primary'));
+            document.getElementById('panel-' + method).classList.remove('d-none');
+            if (el) el.classList.add('active');
+            document.getElementById('payMethodInput').value = method;
+        }
+
+        function calcChange() {
+            const total = parseFloat(document.getElementById('payTotal').value) || 0;
+            const recv = parseFloat(document.getElementById('cashReceived').value) || 0;
+            const ch = recv - total;
+            const el = document.getElementById('changeAmt');
+            el.textContent = '$' + Math.max(ch, 0).toFixed(2);
+            document.getElementById('payAmountInput').value = recv;
+        }
+
+        function copyText(id, btn) {
+            navigator.clipboard.writeText(document.getElementById(id).value)
+                .then(() => {
+                    btn.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.textContent = 'Copy';
+                    }, 1500);
+                });
+        }
+
+        function fmtCard() {
+            let v = document.getElementById('cardNum').value.replace(/\D/g, '').substring(0, 16);
+            document.getElementById('cardNum').value = v.replace(/(.{4})/g, '$1 ').trim();
+        }
+    </script>
 </body>
 
 </html>

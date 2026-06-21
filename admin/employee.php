@@ -1,123 +1,98 @@
-<?php include 'include/cn.php';
+<?php
+include 'include/cn.php';
 
 if (isset($_POST['btnSaveEmployee'])) {
-    $userID = $_SESSION['user_id'];
-    $fullName = $_POST['FullName'];
-    $gender = $_POST['Gender'];
-    $phone = $_POST['Phone'];
-    $email = $_POST['Email'];
-    $address = $_POST['Address'];
-    $username = $_POST['Username'];
-    $password = password_hash($_POST['Password'], PASSWORD_DEFAULT);
-    $salary = $_POST['Salary'];
-    $roleID = $_POST['RoleID'];
-    $hireDate = $_POST['HireDate'];
-    $status = $_POST['Status'];
+    $userID = $_SESSION['user_id'] ?? 0;
+    $employeeID = isset($_POST['EmployeeID']) ? (int)$_POST['EmployeeID'] : 0;
+    $fullName = mysqli_real_escape_string($myCon, $_POST['FullName']);
+    $gender = mysqli_real_escape_string($myCon, $_POST['Gender']);
+    $phone = mysqli_real_escape_string($myCon, $_POST['Phone']);
+    $email = mysqli_real_escape_string($myCon, $_POST['Email']);
+    $address = mysqli_real_escape_string($myCon, $_POST['Address']);
+    $username = mysqli_real_escape_string($myCon, $_POST['Username']);
+    $salary = !empty($_POST['Salary']) ? (float)$_POST['Salary'] : 0;
+    $roleID = !empty($_POST['RoleID']) ? (int)$_POST['RoleID'] : 'NULL';
+    $hireDate = mysqli_real_escape_string($myCon, $_POST['HireDate']);
+    $status = mysqli_real_escape_string($myCon, $_POST['Status']);
 
-    // Check duplicate username
-    $username = mysqli_real_escape_string($myCon, $username);
+    // Check duplicate username (Exclude current user if updating)
+    $checkUserSql = "SELECT EmployeeID FROM Employees WHERE Username='$username'";
+    if ($employeeID > 0) {
+        $checkUserSql .= " AND EmployeeID != $employeeID";
+    }
+    $checkUser = mysqli_query($myCon, $checkUserSql);
 
-    $checkUser = mysqli_query(
-        $myCon,
-        "SELECT EmployeeID FROM Employees WHERE Username='$username'"
-    );
     if (mysqli_num_rows($checkUser) > 0) {
-        echo "
-        <script>
-            alert('Username already exists!');
-            window.location='employee.php';
-        </script>
-        ";
+        echo "<script>alert('Username already exists!'); window.location='employee.php';</script>";
         exit();
     }
 
-    // Upload Image
+    // Handle Upload Image
     $photoPath = "";
+    if ($employeeID > 0) {
+        // Retain existing image if no new image is provided
+        $imgQuery = mysqli_query($myCon, "SELECT Photo FROM Employees WHERE EmployeeID = $employeeID");
+        if ($imgRow = mysqli_fetch_assoc($imgQuery)) {
+            $photoPath = $imgRow['Photo'];
+        }
+    }
 
     if (isset($_FILES['Photo']) && $_FILES['Photo']['error'] == 0) {
-
         $uploadDir = __DIR__ . "/uploads/employees/";
-
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0777, true);
         }
-
         $photoName = time() . "_" . basename($_FILES['Photo']['name']);
-
         $tmpName = $_FILES['Photo']['tmp_name'];
 
-        // Path save to database
-        $photoPath = "uploads/employees/" . $photoName;
-
-        // Upload file
-        if (!move_uploaded_file($tmpName, $uploadDir . $photoName)) {
+        if (move_uploaded_file($tmpName, $uploadDir . $photoName)) {
+            $photoPath = "uploads/employees/" . $photoName;
+        } else {
             die("Image Upload Failed");
         }
     }
 
-    // Insert Data
-    $sql = " INSERT INTO Employees
-        (
-            FullName,
-            Gender,
-            Phone,
-            Email,
-            Address,
-            Username,
-            PasswordHash,
-            Photo,
-            Salary,
-            RoleID,
-            HireDate,
-            Status
-        )
+    if ($employeeID > 0) {
+        // UPDATE Existing Employee
+        $sql = "UPDATE Employees SET 
+                    FullName = '$fullName', Gender = '$gender', Phone = '$phone', 
+                    Email = '$email', Address = '$address', Username = '$username', ";
 
-        VALUES
-        (
-            '$fullName',
-            '$gender',
-            '$phone',
-            '$email',
-            '$address',
-            '$username',
-            '$password',
-            '$photoPath',
-            '$salary',
-            '$roleID',
-            '$hireDate',
-            '$status'
-        )
-    ";
+        // Only update password if a new one is provided
+        if (!empty($_POST['Password'])) {
+            $password = password_hash($_POST['Password'], PASSWORD_DEFAULT);
+            $sql .= "PasswordHash = '$password', ";
+        }
 
-    $result = mysqli_query($myCon, $sql);
-    if ($result) {
+        $sql .= "Photo = '$photoPath', Salary = $salary, RoleID = $roleID, 
+                 HireDate = '$hireDate', Status = '$status' 
+                 WHERE EmployeeID = $employeeID";
 
-        echo "
-            <script>
-                alert('Employee Added Successfully');
-                window.location='employee.php';
-            </script>
-        ";
+        $success_message = "Employee Updated Successfully!";
     } else {
+        // INSERT New Employee
+        $password = password_hash($_POST['Password'], PASSWORD_DEFAULT);
+        $sql = "INSERT INTO Employees (FullName, Gender, Phone, Email, Address, Username, PasswordHash, Photo, Salary, RoleID, HireDate, Status)
+                VALUES ('$fullName', '$gender', '$phone', '$email', '$address', '$username', '$password', '$photoPath', $salary, $roleID, '$hireDate', '$status')";
+        $success_message = "Employee Added Successfully!";
+    }
 
-        echo mysqli_error($myCon);
+    if (mysqli_query($myCon, $sql)) {
+        echo "<script>alert('$success_message');</script>";
+    } else {
+        echo "<script>alert('Error: " . mysqli_real_escape_string($myCon, mysqli_error($myCon)) . "');</script>";
     }
 }
 
+// Delete Logic
 if (isset($_GET['delete_id'])) {
     $delID = (int)$_GET['delete_id'];
     $sqlDelete = "DELETE FROM Employees WHERE EmployeeID = $delID";
 
     if ($myCon->query($sqlDelete) === TRUE) {
-        echo "<script>
-                alert('Employee Deleted Successfully');
-                window.location='employee.php';
-              </script>";
+        $success_message = "Employee Deleted Successfully!";
     } else {
-        echo "<script>
-                alert('Delete Failed');
-                window.location='employee.php';
-              </script>";
+        $error_message = "Employee Deleted Failed!";
     }
 }
 ?>
@@ -130,231 +105,183 @@ if (isset($_GET['delete_id'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Admin</title>
     <link rel="icon" type="image/png" href="../img/logo-ang.png">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-    <link href="https://fonts.googleapis.com/css2?family=Bayon&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <!-- Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Bayon&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-
-
-    <style>
-        body {
-            background: #f5f7fb;
-            font-family: 'Segoe UI', sans-serif;
-        }
-
-        .page-title {
-            background: #fff;
-            border-radius: 16px;
-            padding: 14px 20px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
-            margin-bottom: 25px;
-        }
-
-        .card-custom {
-            background: #fff;
-            border-radius: 18px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        }
-
-        .table thead {
-            background: #f1f5f9;
-        }
-
-        .table thead th {
-            text-align: center;
-            color: #6b7280;
-            padding: 12px 10px;
-            font-size: 13px;
-            white-space: nowrap;
-            /* keep headers on one line */
-        }
-
-        .table tbody td {
-            text-align: center;
-            vertical-align: middle;
-            padding: 10px 8px;
-            font-size: 12px;
-            white-space: nowrap;
-            /* NO wrapping — let table scroll instead */
-        }
-
-        .table tbody tr:hover {
-            background: #f9fafb;
-            transition: .3s;
-        }
-
-        .create-btn {
-            background: #2563eb;
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            padding: 10px 18px;
-            font-size: 16px;
-            transition: .3s;
-        }
-
-        .create-btn:hover {
-            background: #1d4ed8;
-        }
-
-        .form-control,
-        .form-select {
-            border-radius: 10px;
-        }
-
-        .modal-content {
-            border-radius: 15px;
-            border: none;
-            overflow: hidden;
-        }
-
-        .modal-header {
-            background: #1565ED;
-            color: #fff;
-        }
-
-        .btn-save {
-            background: #2563eb;
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 18px;
-        }
-
-        .btn-back {
-            background: #6b7280;
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 18px;
-        }
-
-        .btn-update {
-            background: #f59e0b;
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 18px;
-        }
-
-        .font-bayon {
-            font-family: 'Bayon', sans-serif;
-        }
-
-        .font-kantumruy {
-            font-family: 'Kantumruy Pro', sans-serif;
-        }
-
-        /* ✅ THIS IS THE KEY FIX */
-        .custom-table-scroll {
-            width: 100%;
-            max-height: 400px;
-            overflow-x: auto;
-            /* scroll left-right */
-            overflow-y: auto;
-            /* scroll up-down */
-            border: 1px solid #e5e7eb;
-            border-radius: 15px;
-            background: #fff;
-        }
-
-        .custom-table-scroll table {
-            width: max-content;
-            /* ✅ table grows as wide as content needs */
-            min-width: 100%;
-            margin: 0;
-        }
-
-        .custom-table-scroll thead th {
-            position: sticky;
-            top: 0;
-            z-index: 5;
-            background: #f8fafc;
-        }
-
-        /* SCROLLBAR */
-        .custom-table-scroll::-webkit-scrollbar {
-            height: 6px;
-            width: 6px;
-        }
-
-        .custom-table-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-
-        .custom-table-scroll::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-
-        @media(max-width:768px) {
-
-            .page-title {
-                font-size: 22px;
-            }
-
-            .card-custom {
-                padding: 18px;
-            }
-
-            /* .table {
-                    min-width: 700px;
-                } */
-            .custom-table-scroll {
-                max-height: 350px;
-            }
-
-            .custom-table-scroll table {
-                min-width: 900px;
-            }
-
-        }
-    </style>
+    <link rel="stylesheet" href="employee.css">
 </head>
+<style>
+    .toast-wrap {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
+        .cool-alert {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 320px;
+            max-width: 380px;
+            padding: 16px 16px 16px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid transparent;
+            position: relative;
+            overflow: hidden;
+            transform: translateX(140%);
+            opacity: 0;
+            animation: slideIn .5s cubic-bezier(.34, 1.56, .64, 1) forwards;
+        }
+
+        .cool-alert.success {
+            border-left-color: #16a34a;
+        }
+
+        .cool-alert.error {
+            border-left-color: #dc2626;
+        }
+
+        .cool-alert .icon-badge {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .cool-alert.success .icon-badge {
+            background: linear-gradient(135deg, #34d399, #16a34a);
+        }
+
+        .cool-alert.error .icon-badge {
+            background: linear-gradient(135deg, #f87171, #dc2626);
+        }
+
+        .cool-alert .msg {
+            flex: 1;
+            font-weight: 600;
+            font-size: 14.5px;
+            color: #1f2937;
+            line-height: 1.3;
+        }
+
+        .cool-alert .close-btn {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 4px 6px;
+            line-height: 1;
+            transition: color .2s, transform .2s;
+        }
+
+        .cool-alert .close-btn:hover {
+            color: #374151;
+            transform: scale(1.15);
+        }
+
+        .cool-alert .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .cool-alert .progress-bar::after {
+            content: '';
+            display: block;
+            height: 100%;
+            width: 100%;
+            transform-origin: left;
+            animation: shrink 1.5s linear forwards;
+        }
+
+        .cool-alert.success .progress-bar::after {
+            background: linear-gradient(90deg, #34d399, #16a34a);
+        }
+
+        .cool-alert.error .progress-bar::after {
+            background: linear-gradient(90deg, #f87171, #dc2626);
+        }
+
+        .cool-alert.hide {
+            animation: slideOut .2s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(140%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateX(140%);
+                opacity: 0;
+            }
+        }
+
+        @keyframes shrink {
+            from {
+                transform: scaleX(1);
+            }
+
+            to {
+                transform: scaleX(0);
+            }
+        }
+</style>
 <body>
 
     <?php include 'include/adminsbd.php'; ?>
     <?php include 'include/adminhd.php'; ?>
 
-    <!-- My PAGE CONTENT -->
     <div class="container py-3">
+        <div class="page-title font-bayon">បញ្ជីឈ្មោះរបស់បុគ្គលិក</div>
 
-        <!-- Title -->
-        <div class="page-title font-bayon">
-            បញ្ជីឈ្មោះរបស់បុគ្គលិក
-        </div>
-
-        <!-- Add Button -->
         <div class="d-flex justify-content-end mb-4">
-            <button class="font-bayon create-btn" data-bs-toggle="modal" data-bs-target="#tableModal">
+            <button class="font-bayon create-btn" onclick="clearModal()" data-bs-toggle="modal" data-bs-target="#tableModal">
                 បង្កើតបុគ្គលិកថ្មី
             </button>
         </div>
 
-        <!-- Table Card -->
         <div class="card-custom">
-
-            <!-- Top Controls -->
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-4 mb-4">
                 <div style="max-width:260px; position: relative;">
                     <i class="fas fa-search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#888;"></i>
-
                     <input type="text" id="searchInput" class="form-control" placeholder="Search Name..." style="padding-left:35px;">
                 </div>
-
             </div>
 
             <div class="custom-table-scroll">
-
                 <table class="table align-middle">
-
                     <thead class="font-bayon">
                         <tr>
                             <th>លេខសម្គាល់</th>
@@ -371,28 +298,19 @@ if (isset($_GET['delete_id'])) {
                             <th>អនុកម្ម</th>
                         </tr>
                     </thead>
-
                     <tbody class="font-kantumruy">
-
                         <?php
-                        $sql = "SELECT e.*, r.RoleName 
-                                    FROM Employees e
-                                    LEFT JOIN Roles r ON e.RoleID = r.RoleID
-                                    ORDER BY e.EmployeeID ASC";
-
+                        $sql = "SELECT e.*, r.RoleName FROM Employees e LEFT JOIN Roles r ON e.RoleID = r.RoleID ORDER BY e.EmployeeID ASC";
                         $result = mysqli_query($myCon, $sql);
                         $i = 1;
                         while ($row = mysqli_fetch_assoc($result)) {
                         ?>
-                            <tr>
-                                <td><?= $i; $i++; ?></td>
-
+                            <tr class="employee-row">
+                                <td><?= $i++; ?></td>
                                 <td>
-                                    <img src="<?= $row['Photo']; ?>" class="rounded-circle" width="45"
-                                        height="45" style="object-fit: cover;" onerror="this.src='https://via.placeholder.com/45';">
+                                    <img src="<?= $row['Photo']; ?>" class="rounded-circle" width="45" height="45" style="object-fit: cover;" onerror="this.src='https://via.placeholder.com/45';">
                                 </td>
-
-                                <td><?= $row['FullName']; ?></td>
+                                <td class="emp-name"><?= $row['FullName']; ?></td>
                                 <td><?= $row['Gender']; ?></td>
                                 <td><?= $row['Phone']; ?></td>
                                 <td><?= $row['Email']; ?></td>
@@ -400,269 +318,205 @@ if (isset($_GET['delete_id'])) {
                                 <td>$<?= number_format($row['Salary'], 2); ?></td>
                                 <td><?= $row['RoleName']; ?></td>
                                 <td><?= date('d-m-Y', strtotime($row['HireDate'])); ?></td>
-
                                 <td>
-                                    <?php if ($row['Status'] == 'Active') { ?>
-                                        <span class="badge bg-success">
-                                            Active
-                                        </span>
-                                    <?php } else { ?>
-
-                                        <span class="badge bg-danger">
-                                            Inactive
-                                        </span>
-
-                                    <?php } ?>
+                                    <span class="badge <?= ($row['Status'] == 'Active') ? 'bg-success' : 'bg-danger'; ?>">
+                                        <?= $row['Status']; ?>
+                                    </span>
                                 </td>
-
                                 <td>
-                                    <button class="btn btn-warning btn-sm me-2" data-bs-toggle="modal"
-                                        data-bs-target="#tableModal">
+                                    <button class="btn text-white btn-warning btn-sm me-2 btn-edit"
+                                        data-id="<?= $row['EmployeeID'] ?>"
+                                        data-fullname="<?= htmlspecialchars($row['FullName']) ?>"
+                                        data-gender="<?= $row['Gender'] ?>"
+                                        data-phone="<?= htmlspecialchars($row['Phone']) ?>"
+                                        data-email="<?= htmlspecialchars($row['Email']) ?>"
+                                        data-address="<?= htmlspecialchars($row['Address']) ?>"
+                                        data-username="<?= htmlspecialchars($row['Username']) ?>"
+                                        data-salary="<?= $row['Salary'] ?>"
+                                        data-roleid="<?= $row['RoleID'] ?>"
+                                        data-hiredate="<?= $row['HireDate'] ?>"
+                                        data-status="<?= $row['Status'] ?>"
+                                        data-bs-toggle="modal" data-bs-target="#tableModal">
                                         <i class="fas fa-edit"></i>
                                     </button>
-
-                                    <!-- <button class="btn btn-danger btn-sm">
-                                    <i class="fas fa-trash"></i>
-                                </button> -->
-                                    <a href="employee.php?delete_id=<?= $row['EmployeeID'] ?>"
-                                        class="btn btn-danger btn-sm" onclick="return confirm('Are you sure to delete?')">
+                                    <a href="employee.php?delete_id=<?= $row['EmployeeID'] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure to delete?')">
                                         <i class="fas fa-trash"></i>
                                     </a>
                                 </td>
                             </tr>
                         <?php } ?>
-
                     </tbody>
-
                 </table>
-
             </div>
-
         </div>
-
     </div>
 
-    <!-- Modal -->
+    <div class="toast-wrap">
+        <?php if (isset($success_message)): ?>
+            <div class="cool-alert success smooth-alert" role="alert">
+                <div class="icon-badge"><i class="fas fa-check"></i></div>
+                <div class="msg"><?php echo htmlspecialchars($success_message); ?></div>
+                <button type="button" class="close-btn" onclick="this.closest('.cool-alert').remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="progress-bar"></div>
+            </div>
+        <?php endif; ?>
+
+        <?php if (isset($error_message)): ?>
+            <div class="cool-alert error smooth-alert" role="alert">
+                <div class="icon-badge"><i class="fas fa-exclamation"></i></div>
+                <div class="msg"><?php echo htmlspecialchars($error_message); ?></div>
+                <button type="button" class="close-btn" onclick="this.closest('.cool-alert').remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="progress-bar"></div>
+            </div>
+        <?php endif; ?>
+    </div>
+
     <form action="" method="POST" enctype="multipart/form-data" class="modal fade" id="tableModal" tabindex="-1">
-
         <div class="modal-dialog modal-dialog-centered modal-md">
-
             <div class="modal-content">
-
-                <!-- Modal Header -->
                 <div class="modal-header">
-
-                    <h5 class="modal-title fw-bold font-bayon">
-                        បង្កើតបុគ្គលិកថ្មី
-                    </h5>
-
-                    <button class="btn-close btn-close-white" data-bs-dismiss="modal">
-                    </button>
-
+                    <h5 class="modal-title fw-bold font-bayon" id="modalTitle">បង្កើតបុគ្គលិកថ្មី</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-
-                <!-- Modal Body -->
                 <div class="modal-body">
+                    <input type="hidden" name="EmployeeID" id="emp_id" value="">
 
                     <div class="row g-3">
-
-                        <!-- Full Name -->
                         <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                ឈ្មោះបុគ្គលិក
-                            </label>
-
-                            <input type="text" class="form-control font-kantumruy" placeholder="Full Name"
-                                name="FullName" required>
+                            <label class="form-label font-bayon">ឈ្មោះបុគ្គលិក</label>
+                            <input type="text" class="form-control font-kantumruy" id="emp_name" name="FullName" required>
                         </div>
-
-                        <!-- Gender -->
                         <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                ភេទ
-                            </label>
-
-                            <select class="form-select font-kantumruy" name="Gender">
-                                <option selected disabled>
-                                    ជ្រើសរើសភេទ
-                                </option>
-                                <option>Male</option>
-                                <option>Female</option>
-                                <option>Other</option>
+                            <label class="form-label font-bayon">ភេទ</label>
+                            <select class="form-select font-kantumruy" id="emp_gender" name="Gender">
+                                <option value="" selected disabled>ជ្រើសរើសភេទ</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
                             </select>
                         </div>
-
-                        <!-- Phone -->
                         <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                លេខទូរស័ព្ទ
-                            </label>
-
-                            <input type="text" class="form-control font-kantumruy" placeholder="Phone Number"
-                                name="Phone">
+                            <label class="form-label font-bayon">លេខទូរស័ព្ទ</label>
+                            <input type="text" class="form-control font-kantumruy" id="emp_phone" name="Phone">
                         </div>
-
-                        <!-- Email -->
                         <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                អ៊ីមែល
-                            </label>
-
-                            <input type="email" class="form-control font-kantumruy" placeholder="Email" name="Email">
+                            <label class="form-label font-bayon">អ៊ីមែល</label>
+                            <input type="email" class="form-control font-kantumruy" id="emp_email" name="Email">
                         </div>
-
-                        <!-- Address -->
                         <div class="col-12">
-                            <label class="form-label font-bayon">
-                                អាសយដ្ឋាន
-                            </label>
-
-                            <textarea class="form-control font-kantumruy" rows="2" placeholder="Address"
-                                name="Address"></textarea>
+                            <label class="form-label font-bayon">អាសយដ្ឋាន</label>
+                            <textarea class="form-control font-kantumruy" rows="2" id="emp_address" name="Address"></textarea>
                         </div>
-
-                        <!-- Username -->
                         <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                ឈ្មោះគណនី
-                            </label>
-
-                            <input type="text" class="form-control font-kantumruy" placeholder="Username"
-                                name="Username" required>
+                            <label class="form-label font-bayon">ឈ្មោះគណនី</label>
+                            <input type="text" class="form-control font-kantumruy" id="emp_username" name="Username" required>
                         </div>
-
-                        <!-- Password -->
                         <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                លេខសម្ងាត់
-                            </label>
-
-                            <input type="password" class="form-control font-kantumruy" placeholder="Password"
-                                name="Password" required>
+                            <label class="form-label font-bayon">លេខសម្ងាត់</label>
+                            <input type="password" class="form-control font-kantumruy" id="emp_password" name="Password" placeholder="Leave blank to keep current">
                         </div>
-
-                        <!-- Salary -->
                         <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                ប្រាក់ខែ
-                            </label>
-
-                            <input type="number" class="form-control font-kantumruy" placeholder="Salary" name="Salary">
+                            <label class="form-label font-bayon">ប្រាក់ខែ</label>
+                            <input type="number" step="0.01" class="form-control font-kantumruy" id="emp_salary" name="Salary">
                         </div>
-
-                        <!-- Role -->
                         <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                តួនាទី
-                            </label>
-                            <select class="form-select font-kantumruy" name="RoleID">
-                                <option selected disabled>
-                                    ជ្រើសរើសតួនាទី
-                                </option>
+                            <label class="form-label font-bayon">តួនាទី</label>
+                            <select class="form-select font-kantumruy" id="emp_role" name="RoleID">
+                                <option value="" selected disabled>ជ្រើសរើសតួនាទី</option>
                                 <?php
-                                $sql = "SELECT * FROM roles";
-                                $result = mysqli_query($myCon, $sql);
-
-                                while ($row = mysqli_fetch_assoc($result)) {
+                                $roleSql = "SELECT * FROM roles";
+                                $roleResult = mysqli_query($myCon, $roleSql);
+                                while ($roleRow = mysqli_fetch_assoc($roleResult)) {
+                                    echo "<option value='" . $roleRow['RoleID'] . "'>" . $roleRow['RoleName'] . "</option>";
+                                }
                                 ?>
-                                    <option value="<?= $row['RoleID']; ?>">
-                                        <?= $row['RoleName']; ?>
-                                    </option>
-
-                                <?php } ?>
-                            </select>
-
-                        </div>
-
-                        <!-- Hire Date -->
-                        <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                ថ្ងៃចូលធ្វើការ
-                            </label>
-
-                            <input type="date" class="form-control font-kantumruy" name="HireDate">
-                        </div>
-
-                        <!-- Status -->
-                        <div class="col-md-6">
-                            <label class="form-label font-bayon">
-                                ស្ថានភាព
-                            </label>
-
-                            <select class="form-select font-kantumruy" name="Status">
-                                <option>Active</option>
-                                <option>Inactive</option>
                             </select>
                         </div>
-
-                        <!-- Photo -->
+                        <div class="col-md-6">
+                            <label class="form-label font-bayon">ថ្ងៃចូលធ្វើការ</label>
+                            <input type="date" class="form-control font-kantumruy" id="emp_hiredate" name="HireDate">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label font-bayon">ស្ថានភាព</label>
+                            <select class="form-select font-kantumruy" id="emp_status" name="Status">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
                         <div class="col-12">
-                            <label class="form-label font-bayon">
-                                រូបភាព
-                            </label>
-
+                            <label class="form-label font-bayon">រូបភាព</label>
                             <input type="file" class="form-control font-kantumruy" name="Photo">
                         </div>
-
                     </div>
-
                 </div>
-
-                <!-- Modal Footer -->
                 <div class="modal-footer">
-
-                    <button class="btn-back font-bayon" data-bs-dismiss="modal">
-
-                        Back
-                    </button>
-
-                    <button class="btn-save font-bayon" type="submit" name="btnSaveEmployee">
-
-                        Save
-                    </button>
-
+                    <button type="button" class="btn-back font-bayon" data-bs-dismiss="modal">Back</button>
+                    <button type="submit" class="btn-save font-bayon" name="btnSaveEmployee">Save</button>
                 </div>
-
             </div>
-
         </div>
-
     </form>
 
-
-    </div> <!-- end content -->
-    </div> <!-- end main -->
+    
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/lightbox/js/lightbox.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-
-    <!-- Template Javascript -->
     <script>
-        // Search-Name
+        // 1. POPULATE EDIT DATA INTO MODAL
+        $('.btn-edit').on('click', function() {
+            $('#modalTitle').text('កែប្រែព័ត៌មានបុគ្គលិក');
+
+            $('#emp_id').val($(this).data('id'));
+            $('#emp_name').val($(this).data('fullname'));
+            $('#emp_gender').val($(this).data('gender'));
+            $('#emp_phone').val($(this).data('phone'));
+            $('#emp_email').val($(this).data('email'));
+            $('#emp_address').val($(this).data('address'));
+            $('#emp_username').val($(this).data('username'));
+            $('#emp_salary').val($(this).data('salary'));
+            $('#emp_role').val($(this).data('roleid'));
+            $('#emp_hiredate').val($(this).data('hiredate'));
+            $('#emp_status').val($(this).data('status'));
+
+            $('#emp_password').removeAttr('required');
+        });
+
+        // 2. CLEAR MODAL ON "CREATE NEW"
+        function clearModal() {
+            $('#modalTitle').text('បង្កើតបុគ្គលិកថ្មី');
+            $('#emp_id').val('');
+            $('#tableModal')[0].reset();
+            $('#emp_password').attr('required', 'required');
+        }
+
+        // 3. OPTIMIZED REAL-TIME SEARCH (By Employee Name Only)
         $('#searchInput').on('keyup', function() {
-
             let value = $(this).val().toLowerCase().trim();
-
             $(".custom-table-scroll table tbody tr").each(function() {
-
-                let rowText = $(this).text().toLowerCase();
-
-                if (rowText.indexOf(value) > -1) {
+                let nameText = $(this).find('.emp-name').text().toLowerCase();
+                if (nameText.indexOf(value) > -1) {
                     $(this).show();
                 } else {
                     $(this).hide();
                 }
-
             });
-
         });
-    </script>
 
+        // Automatic Toast dismissals
+        setTimeout(() => {
+            document.querySelectorAll('.smooth-alert').forEach((alert, index) => {
+                setTimeout(() => {
+                    alert.classList.add('hide');
+                    setTimeout(() => alert.remove(), 400);
+                }, index * 150);
+            });
+        }, 1500);
+    </script>
 </body>
 
 </html>

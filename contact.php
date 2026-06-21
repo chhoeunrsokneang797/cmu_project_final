@@ -1,78 +1,24 @@
-<?php include 'include/cn.php'; 
-
-// --- Handle Registration ---
-if (isset($_POST['btnSaveRegister'])) {
-    $FullName = $_POST['FullName'] ?? '';
-    $Password = password_hash($_POST['Password'], PASSWORD_DEFAULT) ?? '';
-    $Phone    = $_POST['Phone'] ?? '';
-    $Email    = $_POST['Email'] ?? '';
-    $Address = $_POST['Address'] ?? '';
-
-    // Check if fields are empty
-    if (empty($FullName) || empty($Password) || empty($Phone) || empty($Email)) {
-        echo "<script>alert('Please fill in all required fields!');</script>";
-    } else {
-        $sql = "INSERT INTO customers (FullName, PasswordHash, Phone, Email, Address) VALUES ('$FullName', '$Password', '$Phone', '$Email', '$Address')";
-        $result = $myCon->prepare($sql);
-
-        if ($result) {
-            if ($result->execute()) {
-                echo "<script>alert('Registration Successful!');</script>";
-            } else {
-                echo "<script>alert('Error: " . $result->error . "');</script>";
-            }
-            $result->close();
-        } else {
-            echo "<script>alert('SQL Error: " . $myCon->error . "');</script>";
-        }
-    }
-}
-
-// --- Handle Login (By Email) ---
-if (isset($_POST['btnLogin'])) {
-    $Email = trim($_POST['Email']);
-    $Password = $_POST['Password'];
-
-    if (empty($Email) || empty($Password)) {
-        echo "<script> alert('Please enter email and password!'); </script>";
-    } else {
-        $result = mysqli_query($myCon, "SELECT * FROM customers WHERE Email='$Email'");
-
-        if (mysqli_num_rows($result) > 0) {
-            $row = mysqli_fetch_assoc($result);
-
-            if (password_verify($Password, $row['PasswordHash'])) {
-                $_SESSION['CustomerID'] = $row['CustomerID'];
-                $_SESSION['FullName'] = $row['FullName'];
-                $_SESSION['Role'] = $row['Role'];
-
-                if ($row['Role'] == 'Customer') {
-                    echo "<script>
-                                alert('Login Successful! Welcome " . $row['FullName'] . "');
-                                window.location='user/index.php';
-                            </script>"
-                        ;
-                } else {
-                    echo "<script>
-                                alert('Incorrect Password!');
-                                window.location='index.php';
-                            </script>";
-                }                
-            }
-        } else {
-            $error = "<script>alert('Email not found! Please register first.');</script>";
-        }
-    }
-}
-
-?>
+<?php include 'include/cn.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <?php include 'include/head.php'; ?>
 </head>
-
+<style>
+    .bg-breadcrumb-contact {
+    background: linear-gradient(rgba(19, 53, 123, 0.5), rgba(19, 53, 123, 0.5)), url(Banners/contact-booking.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+    /* padding: 150px 0 100px 0; */
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+}
+</style>
 <body>
 
     <?php include 'include/topbar.php' ?>

@@ -1,13 +1,13 @@
 <?php include 'include/cn.php';
 
-if(isset($_POST['btnSavecate'])){
+if (isset($_POST['btnSavecate'])) {
 
     $name = $_POST['CategoryName'];
     $status = $_POST['Status'];
 
 
     // Insert into RestaurantTables
-     $sql = "INSERT INTO Categories (CategoryName, Status)
+    $sql = "INSERT INTO Categories (CategoryName, Status)
             VALUES ('$name', '$status')";
 
     mysqli_query($myCon, $sql);
@@ -16,11 +16,10 @@ if(isset($_POST['btnSavecate'])){
         alert('Category Added Successfully');
         window.location='categories.php';
     </script>";
-
 }
 
 /* DELETE CATEGORY */
-if(isset($_GET['delete_id'])){
+if (isset($_GET['delete_id'])) {
     $id = (int)$_GET['delete_id'];
 
     mysqli_query($myCon, "DELETE FROM Categories WHERE CategoryID=$id");
@@ -33,6 +32,7 @@ if(isset($_GET['delete_id'])){
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,179 +45,7 @@ if(isset($_GET['delete_id'])){
         rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-
-    <style>
-        body {
-        background: #f5f7fb;
-        font-family: 'Segoe UI', sans-serif;
-        }
-
-        .page-title {
-            background: #fff;
-            border-radius: 16px;
-            padding: 14px 20px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
-            margin-bottom: 25px;
-        }
-
-        .card-custom {
-            background: #fff;
-            border-radius: 18px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        }
-
-        .table thead {
-            background: #f1f5f9;
-        }
-
-        .table thead th {
-            text-align: center;
-            color: #6b7280;
-            padding: 12px 10px;
-            font-size: 13px;
-            white-space: nowrap;   /* keep headers on one line */
-        }
-
-        .table tbody td {
-            text-align: center;
-            vertical-align: middle;
-            padding: 10px 8px;
-            font-size: 12px;
-            white-space: nowrap;   /* NO wrapping — let table scroll instead */
-        }
-
-        .table tbody tr:hover {
-            background: #f9fafb;
-            transition: .3s;
-        }
-
-        .create-btn {
-            background: #2563eb;
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            padding: 10px 18px;
-            font-size: 16px;
-            transition: .3s;
-        }
-
-        .create-btn:hover {
-            background: #1d4ed8;
-        }
-
-        .form-control,
-        .form-select {
-            border-radius: 10px;
-        }
-
-        .modal-content {
-            border-radius: 15px;
-            border: none;
-            overflow: hidden;
-        }
-
-        .modal-header {
-            background: #1565ED;
-            color: #fff;
-        }
-
-        .btn-save {
-            background: #2563eb;
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 18px;
-        }
-
-        .btn-back {
-            background: #6b7280;
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 18px;
-        }
-
-        .btn-update {
-            background: #f59e0b;
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 18px;
-        }
-
-        .font-bayon {
-            font-family: 'Bayon', sans-serif;
-        }
-
-        .font-kantumruy {
-            font-family: 'Kantumruy Pro', sans-serif;
-        }
-
-        /* ✅ THIS IS THE KEY FIX */
-        .custom-table-scroll {
-            width: 100%;
-            max-height: 400px;
-            overflow-x: auto;      /* scroll left-right */
-            overflow-y: auto;      /* scroll up-down */
-            border: 1px solid #e5e7eb;
-            border-radius: 15px;
-            background: #fff;
-        }
-
-        .custom-table-scroll table {
-            width: max-content;    /* ✅ table grows as wide as content needs */
-            min-width: 100%;
-            margin: 0;
-        }
-
-        .custom-table-scroll thead th {
-            position: sticky;
-            top: 0;
-            z-index: 5;
-            background: #f8fafc;
-        }
-
-        /* SCROLLBAR */
-        .custom-table-scroll::-webkit-scrollbar {
-            height: 6px;
-            width: 6px;
-        }
-
-        .custom-table-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-
-        .custom-table-scroll::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-
-        @media(max-width:768px) {
-
-            .page-title {
-                font-size: 22px;
-            }
-
-            .card-custom {
-                padding: 18px;
-            }
-
-            /* .table {
-                    min-width: 700px;
-                } */
-            .custom-table-scroll {
-                max-height: 350px;
-            }
-
-            .custom-table-scroll table {
-                min-width: 900px;
-            }
-
-        }
-    </style>
+    <link rel="stylesheet" href="categories.css">
 </head>
 
 <body>
@@ -259,7 +87,7 @@ if(isset($_GET['delete_id'])){
                 </div>
 
                 <div style="max-width:260px; position: relative;">
-    
+
                     <i class="fas fa-search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#888;"></i>
 
                     <input type="text" id="searchInput" class="form-control" placeholder="Search Name..." style="padding-left:35px;">
@@ -282,38 +110,39 @@ if(isset($_GET['delete_id'])){
 
                     <tbody class="font-kantumruy">
 
-                        <?php 
-                            $sql = "SELECT * FROM Categories ORDER BY CategoryID ASC";
-                            $result = mysqli_query($myCon, $sql);
-                            $i = 1;
+                        <?php
+                        $sql = "SELECT * FROM Categories ORDER BY CategoryID ASC";
+                        $result = mysqli_query($myCon, $sql);
+                        $i = 1;
 
-                            while($row = mysqli_fetch_assoc($result)){
+                        while ($row = mysqli_fetch_assoc($result)) {
                         ?>
-                        <tr>
-                            <td><?= $i; $i++; ?></td>
-                            <td><?= $row['CategoryName']; ?></td>
-                            <td>
-                                <?php if($row['Status']=='Active'){ ?>
-                                    <span class="badge bg-success">Active</span>
-                                <?php } else { ?>
-                                    <span class="badge bg-secondary">Inactive</span>
-                                <?php } ?>
-                            </td>
-                            <td>
-                                <button class="btn btn-warning btn-sm me-2" data-bs-toggle="modal"
-                                    data-bs-target="#tableModal">
-                                    <i class="fas fa-edit"></i>
-                                </button>
+                            <tr>
+                                <td><?= $i;
+                                    $i++; ?></td>
+                                <td><?= $row['CategoryName']; ?></td>
+                                <td>
+                                    <?php if ($row['Status'] == 'Active') { ?>
+                                        <span class="badge bg-success">Active</span>
+                                    <?php } else { ?>
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    <?php } ?>
+                                </td>
+                                <td>
+                                    <button class="btn btn-warning btn-sm me-2" data-bs-toggle="modal"
+                                        data-bs-target="#tableModal">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
 
-                                <!-- <button class="btn btn-danger btn-sm">
+                                    <!-- <button class="btn btn-danger btn-sm">
                                     <i class="fas fa-trash"></i>
                                 </button> -->
-                                <a href="categories.php?delete_id=<?= $row['CategoryID'] ?>"
-                                    class="btn btn-danger btn-sm" onclick="return confirm('Are you sure to delete?')">
-                                    <i class="fas fa-trash"></i>
-                                </a>
-                            </td>
-                        </tr>
+                                    <a href="categories.php?delete_id=<?= $row['CategoryID'] ?>"
+                                        class="btn btn-danger btn-sm" onclick="return confirm('Are you sure to delete?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
                         <?php } ?>
 
                     </tbody>
@@ -332,7 +161,7 @@ if(isset($_GET['delete_id'])){
 
     <!-- Modal -->
     <form method="POST" enctype="multipart/form-data"
-      class="modal fade" id="categoryModal">
+        class="modal fade" id="categoryModal">
 
         <div class="modal-dialog modal-md">
 
@@ -371,7 +200,8 @@ if(isset($_GET['delete_id'])){
 
     </form>
 
-        </div> <!-- end content -->
+    </div> <!-- end content -->
     </div> <!-- end main -->
 </body>
+
 </html>
